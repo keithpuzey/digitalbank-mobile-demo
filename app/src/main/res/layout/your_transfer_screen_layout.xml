@@ -1,136 +1,185 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
     android:id="@+id/transfer_root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="8dp">
-
-    <!-- Header: Account for Deposit at top -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Account for Deposit"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:contentDescription="Accounts for Deposit"
-        android:paddingBottom="16dp" />
-
-    <!-- Account Spinner -->
-    <Spinner
-        android:id="@+id/accountSpinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:prompt="@string/select_account"
-        android:contentDescription="Drop down of available accounts" />
-
-    <!-- Header: Deposit Amount -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Deposit Amount"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"
-        android:contentDescription="Amount to be Deposited" />
-
-    <!-- Amount EditText -->
-    <EditText
-        android:id="@+id/amountEditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:hint="@string/enter_amount"
-        android:inputType="numberDecimal"
-        android:contentDescription="Enter amount to deposit" />
-
-    <!-- Description Header -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Description"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"
-        android:contentDescription="Description of Deposit"  />
-
-    <!-- Description EditText -->
-    <EditText
-        android:id="@+id/descriptionEditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:hint="Enter description"
-        android:contentDescription="Enter description of deposit" />
-
-    <!-- Transaction Type Header -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Transaction Type"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
-
-    <RadioGroup
-        android:id="@+id/transactionTypeRadioGroup"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="30dp"
-        android:orientation="horizontal">
-
-        <RadioButton
-            android:id="@+id/creditRadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Credit"
-            android:checked="true"
-            android:contentDescription="Select for Credit" />
-
-        <RadioButton
-            android:id="@+id/debitRadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Debit"
-            android:contentDescription="Select for Debit" />
-
-    </RadioGroup>
+    android:background="#F5F7FB"
+    android:fillViewport="true">
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginBottom="90dp"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        <Button
-            android:id="@+id/submitButton"
-            android:layout_width="178dp"
-            android:textColor="@android:color/white"
-            android:layout_height="wrap_content"
-            android:text="@string/submit"
-            android:background="@color/colorPrimary"
-            android:contentDescription="Submit Button" />
-
-        <TextView
+        <!-- ✅ LOANS SECTION -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
-            android:clickable="true"
-            android:gravity="center"
-            android:text="Deposit Cheque"
-            android:textColor="@color/colorPrimary"
-            android:contentDescription="Cheque Feature coming soon" />
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp">
 
-        <ImageView
-            android:id="@+id/cameraIcon"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:text="Loans"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#15215B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:text="View and manage your loan options"
+                    android:textColor="#5C6A87"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"/>
+
+                <Button
+                    android:id="@+id/btnLoans"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Open Loans"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/primary_button"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+
+        <!-- ✅ DEPOSITS SECTION -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="67dp"
-            android:gravity="center"
-            android:src="@drawable/ic_camera" />
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:text="Deposit / Transfer"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#15215B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- ACCOUNT -->
+                <TextView
+                    android:text="Account"
+                    android:textStyle="bold"
+                    android:textColor="#15215B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <Spinner
+                    android:id="@+id/accountSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/input_background"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- AMOUNT -->
+                <TextView
+                    android:text="Amount"
+                    android:textStyle="bold"
+                    android:textColor="#15215B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <EditText
+                    android:id="@+id/amountEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/input_background"
+                    android:hint="Enter amount"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- DESCRIPTION -->
+                <TextView
+                    android:text="Description"
+                    android:textStyle="bold"
+                    android:textColor="#15215B"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+
+                <EditText
+                    android:id="@+id/descriptionEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/input_background"
+                    android:hint="Enter description"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- TRANSACTION TYPE -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginBottom="20dp">
+
+                    <Button
+                        android:id="@+id/creditBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="Credit"
+                        android:background="@drawable/toggle_selected"
+                        android:layout_marginEnd="8dp"/>
+
+                    <Button
+                        android:id="@+id/debitBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="Debit"
+                        android:background="@drawable/toggle_default"/>
+                </LinearLayout>
+
+                <!-- SUBMIT -->
+                <Button
+                    android:id="@+id/submitButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Submit"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/primary_button"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- CHEQUE -->
+                <TextView
+                    android:text="Deposit cheque"
+                    android:textColor="#2F6FE5"
+                    android:gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"/>
+
+                <ImageView
+                    android:id="@+id/cameraIcon"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_camera"/>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
-
-</LinearLayout>
+</androidx.core.widget.NestedScrollView>

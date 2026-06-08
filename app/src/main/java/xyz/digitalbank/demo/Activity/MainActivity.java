@@ -18,6 +18,11 @@ import android.view.View;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 
+import android.view.MenuItem;
+import android.view.Menu;
+import android.content.Intent;
+
+
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import xyz.digitalbank.demo.Services.ServiceApi;
@@ -77,7 +82,7 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
     }
 
     // Shared handler for bottom nav items
-    private void handleMenuItem(int itemId) {
+    public void handleMenuItem(int itemId) {
         if (itemId == R.id.action_check_accounts) {
             if (!(getCurrentFragment() instanceof ProfileFragment)) {
                 switchFragmentWithAnimation(new ProfileFragment());
@@ -97,7 +102,7 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
         return getSupportFragmentManager().findFragmentById(R.id.fragment_container);
     }
 
-    private void switchToTransferFragment() {
+    public void switchToTransferFragment() {
         switchFragmentWithAnimation(new TransferFragment());
     }
 
@@ -106,7 +111,7 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
     }
 
     // Fragment transaction with simple slide animation
-    private void switchFragmentWithAnimation(Fragment fragment) {
+    public void switchFragmentWithAnimation(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
                 .setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
@@ -181,6 +186,30 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
                 .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                 .show();
     }
+
+
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        if (item.getItemId() == R.id.action_loan) {
+
+            Intent intent = new Intent(this, LoanDashboardActivity.class);
+            startActivity(intent);
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
 
     public ServiceApi getServiceApi() {
         return serviceApi;

@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:paddingBottom="96dp"
+    android:background="#F5F7FB">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- HEADER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Configure your loan"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Adjust the amount and term based on your business needs."
+            android:textColor="#5C6A87"
+            android:layout_marginBottom="16dp" />
+
+        <!-- QUOTE CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/quote_card_bg"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your Quote"
+                android:textColor="#D9E7FF"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/quoteAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="£35,000"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/quoteMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="36 months • 6.2% APR • fixed rate"
+                android:textColor="#D9E7FF"
+                android:layout_marginBottom="10dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#66FFFFFF"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monthly"
+                        android:textColor="#D9E7FF" />
+
+                    <TextView
+                        android:id="@+id/monthlyPayment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="£0.00"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total repayable"
+                        android:textColor="#D9E7FF" />
+
+                    <TextView
+                        android:id="@+id/totalRepayable"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="£0.00"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total interest"
+                        android:textColor="#D9E7FF" />
+
+                    <TextView
+                        android:id="@+id/totalInterest"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="£0.00"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:textSize="18sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- LOAN AMOUNT -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loan amount"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginBottom="6dp" />
+
+        <EditText
+            android:id="@+id/amountInput"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/input_background"
+            android:padding="12dp"
+            android:text="35000"
+            android:inputType="number" />
+
+        <SeekBar
+            android:id="@+id/amountSlider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:max="65000"
+            android:progress="25000" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="£10K"
+                android:textColor="#5C6A87" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:text="Your max £75K"
+                android:textColor="#5C6A87" />
+        </LinearLayout>
+
+        <!-- TERM -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loan term"
+            android:textStyle="bold"
+            android:textColor="#1A237E"
+            android:layout_marginTop="16dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginTop="10dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/term12"
+                    android:layout_width="90dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="12m"
+                    android:background="@drawable/term_default" />
+
+                <Button
+                    android:id="@+id/term24"
+                    android:layout_width="90dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="24m"
+                    android:background="@drawable/term_default" />
+
+                <Button
+                    android:id="@+id/term36"
+                    android:layout_width="90dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="36m"
+                    android:background="@drawable/term_selected" />
+
+                <Button
+                    android:id="@+id/term48"
+                    android:layout_width="90dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="48m"
+                    android:background="@drawable/term_default" />
+
+                <Button
+                    android:id="@+id/term60"
+                    android:layout_width="90dp"
+                    android:layout_height="48dp"
+                    android:text="60m"
+                    android:background="@drawable/term_default" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- AFFORDABILITY -->
+        <LinearLayout
+            android:id="@+id/affordabilityCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#E8F5E9"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/affordabilityState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Within affordable range"
+                android:textStyle="bold"
+                android:textColor="#2E7D32" />
+
+            <ProgressBar
+                android:id="@+id/affordMeter"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="30" />
+
+            <TextView
+                android:id="@+id/affordMonthly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="£0.00 / mo"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/headroomText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Affordable headroom: £0 / mo" />
+        </LinearLayout>
+
+        <!-- INFO CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#E9EEF6"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Locking in your amount"
+                android:textStyle="bold"
+                android:textColor="#1A237E"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Locking this amount means changes to your loan terms may delay your application. Your quote is valid for 7 days; after that, you'll need a new application."
+                android:textColor="#5C6A87" />
+        </LinearLayout>
+
+        <!-- LOCK BUTTON -->
+        <Button
+            android:id="@+id/btnLock"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Lock this amount"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

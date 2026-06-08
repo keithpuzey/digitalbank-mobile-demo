@@ -16,8 +16,8 @@
     <item
         android:id="@+id/action_transfer"
         android:icon="@drawable/outline_savings_24"
-        android:title="Deposit's"
-        android:contentDescription="Deposit" />
+        android:title="Deposit's / Loan's"
+        android:contentDescription="Deposit's / Loan's" />
 
     <item
         android:id="@+id/action_atm_search"
