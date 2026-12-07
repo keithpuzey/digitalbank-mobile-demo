@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom sheet with one P2P payment (GET api/v1/p2p/{reference}). -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/send_money_detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_s"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_xl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/send_money_detail_icon"
+                style="@style/Widget.DigitalBank.IconBubble"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_send" />
+
+            <TextView
+                android:id="@+id/send_money_detail_counterparty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                tools:text="Nicole S." />
+
+            <TextView
+                android:id="@+id/send_money_detail_direction"
+                style="@style/Widget.DigitalBank.Pill"
+                tools:text="Sent" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/send_money_detail_amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+            tools:text="-$25.00" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/send_money_detail_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:contentDescription="@string/state_loading"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/send_money_detail_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            android:textColor="?attr/colorError"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/send_money_detail_reference"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+        <TextView
+            android:id="@+id/send_money_detail_reference"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            android:textIsSelectable="true"
+            tools:text="P2P-123456" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/send_money_detail_date"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+        <TextView
+            android:id="@+id/send_money_detail_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            tools:text="Dec 7, 2026" />
+
+        <TextView
+            android:id="@+id/send_money_detail_memo_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/pay_memo"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+        <TextView
+            android:id="@+id/send_money_detail_memo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            tools:text="Lunch" />
+
+        <TextView
+            android:id="@+id/send_money_detail_status_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:text="@string/pay_status"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+        <TextView
+            android:id="@+id/send_money_detail_status"
+            style="@style/Widget.DigitalBank.Pill"
+            android:layout_marginTop="4dp"
+            tools:text="COMPLETED" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

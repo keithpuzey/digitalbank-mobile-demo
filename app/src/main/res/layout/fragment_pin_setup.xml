@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pin_setup_root"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:padding="20dp">
+
+    <!-- ✅ TOP ROW -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <ImageButton
+            android:id="@+id/backBtn"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/round_button"
+            android:contentDescription="@string/action_back"
+            android:src="@drawable/baseline_arrow_back_24"
+            app:tint="?attr/colorOnSurface"/>
+
+        <ImageButton
+            android:id="@+id/pin_info"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/round_button"
+            android:contentDescription="@string/pin_info"
+            android:src="@drawable/ic_info"
+            app:tint="?attr/colorOnSurface"/>
+    </RelativeLayout>
+
+    <!-- ✅ PROGRESS BAR -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginTop="12dp"
+        android:max="6"
+        android:progress="0"
+        android:progressTint="?attr/colorPrimary"
+        android:progressBackgroundTint="@color/db_outline"/>
+
+    <!-- ✅ LOCK ICON -->
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/bg_icon_bubble"
+        android:backgroundTint="@color/tone_primary_bg"
+        android:importantForAccessibility="no"
+        android:padding="20dp"
+        android:src="@drawable/ic_lock_outline"
+        app:tint="@color/tone_primary_fg"/>
+
+    <!-- ✅ TITLE -->
+    <TextView
+        android:id="@+id/titleText"
+        android:text="Create your PIN"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnSurface"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- ✅ SUBTEXT -->
+    <TextView
+        android:text="Choose a 6-digit PIN to secure your account on this device."
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- ✅ DOTS -->
+    <LinearLayout
+        android:id="@+id/pinDots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp">
+
+        <View style="@style/PinDot"/>
+        <View style="@style/PinDot"/>
+        <View style="@style/PinDot"/>
+        <View style="@style/PinDot"/>
+        <View style="@style/PinDot"/>
+        <View style="@style/PinDot"/>
+    </LinearLayout>
+
+    <!-- ✅ KEYPAD -->
+    <GridLayout
+        android:id="@+id/keypad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:useDefaultMargins="true"
+        android:alignmentMode="alignMargins"
+        android:layout_marginTop="20dp">
+
+        <Button style="@style/PinKey" android:text="1"/>
+        <Button style="@style/PinKey" android:text="2"/>
+        <Button style="@style/PinKey" android:text="3"/>
+
+        <Button style="@style/PinKey" android:text="4"/>
+        <Button style="@style/PinKey" android:text="5"/>
+        <Button style="@style/PinKey" android:text="6"/>
+
+        <Button style="@style/PinKey" android:text="7"/>
+        <Button style="@style/PinKey" android:text="8"/>
+        <Button style="@style/PinKey" android:text="9"/>
+
+        <!-- spacer -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"/>
+
+        <Button style="@style/PinKey" android:text="0"/>
+
+        <Button
+            android:id="@+id/deleteBtn"
+            style="@style/PinKey"
+            android:contentDescription="@string/pin_delete"
+            android:text="⌫"/>
+    </GridLayout>
+
+</LinearLayout>

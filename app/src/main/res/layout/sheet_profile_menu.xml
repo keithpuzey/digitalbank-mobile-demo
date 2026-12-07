@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Profile menu (toolbar avatar). Opened by AppShell as a bottom sheet. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/profile_menu_sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            style="@style/Widget.DigitalBank.IconBubble"
+            android:layout_width="@dimen/icon_bubble_large"
+            android:layout_height="@dimen/icon_bubble_large"
+            android:padding="10dp"
+            android:src="@drawable/ic_person" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/profile_menu_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/profile_menu_title"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                android:textColor="?attr/colorOnSurface" />
+
+            <TextView
+                android:id="@+id/profile_menu_username"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/profile_menu_cards"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/baseline_credit_card_24"
+        android:text="@string/menu_cards" />
+
+    <TextView
+        android:id="@+id/profile_menu_loans"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/ic_account_balance"
+        android:text="@string/menu_loans" />
+
+    <TextView
+        android:id="@+id/profile_menu_statements"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/ic_description"
+        android:text="@string/menu_statements" />
+
+    <TextView
+        android:id="@+id/profile_menu_disputes"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/ic_report_problem"
+        android:text="@string/menu_disputes" />
+
+    <TextView
+        android:id="@+id/profile_menu_settings"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/baseline_settings_24"
+        android:text="@string/menu_settings" />
+
+    <TextView
+        android:id="@+id/profile_menu_about"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/ic_info"
+        android:text="@string/menu_about" />
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp" />
+
+    <!-- Keeps the id used by the existing Appium test (testlogin: By.id("logoutButton")). -->
+    <TextView
+        android:id="@+id/logoutButton"
+        style="@style/Widget.DigitalBank.MenuRow"
+        app:drawableStartCompat="@drawable/outline_logout_24"
+        app:drawableTint="?attr/colorError"
+        android:text="@string/menu_sign_out"
+        android:textColor="?attr/colorError" />
+</LinearLayout>

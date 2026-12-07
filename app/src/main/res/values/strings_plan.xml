@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the Plan feature screens (ui.plan: goals, budgets, recurring, statements). -->
+<resources>
+
+    <!-- Shared -->
+    <string name="plan_action_save">Save</string>
+    <string name="plan_action_submit_working">Please wait…</string>
+    <string name="plan_pick_date">Pick a date</string>
+    <string name="plan_date_hint">YYYY-MM-DD</string>
+    <string name="plan_no_accounts_checking">You need a checking account for this.</string>
+    <string name="plan_no_accounts_savings">You need a savings account to create a goal.</string>
+    <string name="plan_account_option">%1$s · %2$s · %3$s</string>
+    <string name="plan_amount_hint">Amount</string>
+
+    <!-- Savings goals -->
+    <string name="goals_kpi_saved">Saved toward goals</string>
+    <string name="goals_kpi_saved_sub">of %1$s in targets</string>
+    <string name="goals_kpi_active">Active</string>
+    <string name="goals_kpi_completed">Completed</string>
+    <string name="goals_section_title">Your goals</string>
+    <string name="goals_new_button">New goal</string>
+    <string name="goals_empty_title">No savings goals yet</string>
+    <string name="goals_empty_text">Create a goal to start saving for a trip, a car, an emergency fund and more.</string>
+    <string name="goals_status_active">Active</string>
+    <string name="goals_status_completed">Completed</string>
+    <string name="goals_status_overdue">Overdue</string>
+    <string name="goals_saved_of">%1$s of %2$s</string>
+    <string name="goals_percent">%1$d%%</string>
+    <string name="goals_remaining">%1$s to go</string>
+    <string name="goals_reached">Goal reached 🎉</string>
+    <string name="goals_target_date">Target %1$s</string>
+    <string name="goals_no_target_date">No target date</string>
+    <string name="goals_overdue_by">overdue by %1$s</string>
+    <string name="goals_monthly_needed">%1$s / month needed</string>
+    <string name="goals_linked_account">Saving in %1$s</string>
+    <string name="goals_add_money">Add money</string>
+    <string name="goals_withdraw">Withdraw</string>
+    <string name="goals_delete">Delete goal</string>
+    <string name="goals_item_description">Goal %1$s, %2$s saved of %3$s, %4$d percent</string>
+    <string name="goals_new_title">New savings goal</string>
+    <string name="goals_category_label">Category</string>
+    <string name="goals_name_label">Goal name</string>
+    <string name="goals_target_amount_label">Target amount</string>
+    <string name="goals_target_date_label">Target date (optional)</string>
+    <string name="goals_account_label">Savings account</string>
+    <string name="goals_create_submit">Create goal</string>
+    <string name="goals_error_category">Please choose a category</string>
+    <string name="goals_error_name_required">Please enter a goal name</string>
+    <string name="goals_error_name_long">Name can be at most 40 characters</string>
+    <string name="goals_error_date_format">Use the format YYYY-MM-DD</string>
+    <string name="goals_error_date_past">Target date must be in the future</string>
+    <string name="goals_error_account">Please choose a savings account</string>
+    <string name="goals_error_from_account">Please choose a checking account</string>
+    <string name="goals_error_withdraw_max">You can withdraw at most %1$s</string>
+    <string name="goals_error_insufficient">Not enough funds in this account (%1$s available)</string>
+    <string name="goals_error_nothing_saved">There is nothing to withdraw from this goal yet</string>
+    <string name="goals_add_title">Add money to %1$s</string>
+    <string name="goals_add_subtitle">%1$s saved of %2$s · %3$s to go</string>
+    <string name="goals_withdraw_title">Withdraw from %1$s</string>
+    <string name="goals_withdraw_subtitle">Up to %1$s available</string>
+    <string name="goals_from_account_label">From checking account</string>
+    <string name="goals_to_account_label">To checking account</string>
+    <string name="goals_add_submit">Add money</string>
+    <string name="goals_withdraw_submit">Withdraw</string>
+    <string name="goals_created">Goal “%1$s” created</string>
+    <string name="goals_contributed">%1$s added to %2$s</string>
+    <string name="goals_withdrawn">%1$s withdrawn from %2$s</string>
+    <string name="goals_deleted">Goal “%1$s” deleted</string>
+    <string name="goals_delete_title">Delete “%1$s”?</string>
+    <string name="goals_delete_message">The goal is removed but the money stays in your savings account.</string>
+    <string name="goals_celebrate_title">Goal reached!</string>
+    <string name="goals_celebrate_message">Congratulations — you’ve saved %1$s for “%2$s”.</string>
+    <string name="goals_celebrate_ok">Great!</string>
+    <plurals name="goals_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="goals_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <!-- Budgets & insights -->
+    <string name="budgets_month_label">Month</string>
+    <string name="budgets_kpi_spent">Spent</string>
+    <string name="budgets_kpi_income">Income</string>
+    <string name="budgets_kpi_net">Net cash flow</string>
+    <string name="budgets_kpi_status">Budgets</string>
+    <string name="budgets_kpi_status_value">%1$d on track</string>
+    <string name="budgets_kpi_status_sub">%1$d over budget</string>
+    <string name="budgets_kpi_transactions">%1$d transactions</string>
+    <string name="budgets_kpi_none">No budgets</string>
+    <string name="budgets_section_title">Monthly budgets</string>
+    <string name="budgets_add_button">Add budget</string>
+    <string name="budgets_list_empty_title">No budgets yet</string>
+    <string name="budgets_list_empty_text">Set a monthly limit for a spending category to track it here.</string>
+    <string name="budgets_spent_of">%1$s of %2$s</string>
+    <string name="budgets_left">%1$s left</string>
+    <string name="budgets_over_by">Over by %1$s</string>
+    <string name="budgets_status_ok">On track</string>
+    <string name="budgets_status_warning">Almost there</string>
+    <string name="budgets_status_over">Over budget</string>
+    <string name="budgets_edit">Edit limit for %1$s</string>
+    <string name="budgets_delete">Delete budget for %1$s</string>
+    <string name="budgets_item_description">Budget %1$s, %2$s spent of %3$s, %4$s</string>
+    <string name="budgets_add_title">Add a budget</string>
+    <string name="budgets_edit_title">Edit %1$s budget</string>
+    <string name="budgets_category_label">Category</string>
+    <string name="budgets_limit_label">Monthly limit</string>
+    <string name="budgets_error_category">Please choose a category</string>
+    <string name="budgets_all_categories_used">Every category already has a budget.</string>
+    <string name="budgets_saved">Budget for %1$s saved</string>
+    <string name="budgets_deleted">Budget for %1$s deleted</string>
+    <string name="budgets_delete_title">Delete the %1$s budget?</string>
+    <string name="budgets_delete_message">Your transactions are not affected.</string>
+    <string name="budgets_category_title">Spending by category</string>
+    <string name="budgets_category_empty">No spending this month.</string>
+    <string name="budgets_category_count">%1$d transactions · %2$d%%</string>
+    <string name="budgets_trend_title">Spending vs income (6 months)</string>
+    <string name="budgets_trend_spending">Spending</string>
+    <string name="budgets_trend_income">Income</string>
+    <string name="budgets_trend_empty">No history yet.</string>
+    <string name="budgets_merchants_title">Top merchants</string>
+    <string name="budgets_merchants_empty">No merchants this month.</string>
+    <plurals name="budgets_merchant_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+
+    <!-- Recurring charges -->
+    <string name="recurring_kpi_monthly">Per month</string>
+    <string name="recurring_kpi_annual">%1$s per year</string>
+    <string name="recurring_kpi_active">Active subscriptions</string>
+    <string name="recurring_kpi_increases">Price increases</string>
+    <string name="recurring_section_title">Recurring charges</string>
+    <string name="recurring_empty_title">No recurring charges found</string>
+    <string name="recurring_empty_text">Subscriptions and regular bills will appear here once we spot them in your transactions.</string>
+    <string name="recurring_status_increased">Price increased</string>
+    <string name="recurring_status_active">Active</string>
+    <string name="recurring_status_stopped">Stopped</string>
+    <plurals name="recurring_charges_count">
+        <item quantity="one">%d charge</item>
+        <item quantity="other">%d charges</item>
+    </plurals>
+    <string name="recurring_price_up">▲ %1$s</string>
+    <string name="recurring_price_down">▼ %1$s</string>
+    <string name="recurring_annual">%1$s / year</string>
+    <string name="recurring_last_charged">Last charged %1$s</string>
+    <string name="recurring_next_expected">Next expected %1$s</string>
+    <string name="recurring_dispute">Dispute last charge</string>
+    <string name="recurring_item_description">Recurring charge %1$s, %2$s %3$s, %4$s</string>
+
+    <!-- Statements -->
+    <string name="statements_account_label">Account</string>
+    <string name="statements_mode_month">Month</string>
+    <string name="statements_mode_range">Custom dates</string>
+    <string name="statements_month_label">Statement month</string>
+    <string name="statements_from_label">From</string>
+    <string name="statements_to_label">To</string>
+    <string name="statements_view">View statement</string>
+    <string name="statements_no_accounts">You don’t have any accounts yet.</string>
+    <string name="statements_error_account">Please choose an account</string>
+    <string name="statements_error_month">Please choose a month</string>
+    <string name="statements_error_date_required">Enter a date (YYYY-MM-DD)</string>
+    <string name="statements_error_date_format">Use the format YYYY-MM-DD</string>
+    <string name="statements_error_order">The start date must be on or before the end date</string>
+    <string name="statements_error_too_long">A statement can cover at most 366 days</string>
+    <string name="statements_opening">Opening balance</string>
+    <string name="statements_credits">Credits</string>
+    <string name="statements_debits">Debits</string>
+    <string name="statements_closing">Closing balance</string>
+    <plurals name="statements_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="statements_download_csv">Download CSV</string>
+    <string name="statements_share">Share</string>
+    <string name="statements_transactions_title">Transactions</string>
+    <string name="statements_transactions_empty">No transactions in this period.</string>
+    <string name="statements_csv_saved">Statement saved</string>
+    <string name="statements_csv_save_failed">Couldn’t save the file</string>
+    <string name="statements_share_subject">Statement %1$s</string>
+    <string name="statements_share_chooser">Share statement</string>
+    <string name="statements_txn_description">%1$s, %2$s, %3$s, balance %4$s</string>
+</resources>

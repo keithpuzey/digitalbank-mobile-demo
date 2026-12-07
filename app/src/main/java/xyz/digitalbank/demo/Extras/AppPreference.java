@@ -13,15 +13,22 @@ public class AppPreference {
     private SharedPreferences.Editor editor;
     private Context context;
 
-    private static final String KEY_AUTH_TOKEN = "auth_Token";
-    private static final String DEFAULT_AUTH_TOKEN = "";
+    // Legacy plaintext token key; only used to purge tokens written by older app versions.
+    private static final String LEGACY_KEY_AUTH_TOKEN = "auth_Token";
 
-
+    private final SessionStore sessionStore;
 
     public AppPreference(Context context){
         this.context = context;
         sharedPreferences = context.getSharedPreferences(String.valueOf(R.string.s_pref_file), Context.MODE_PRIVATE);
         editor = sharedPreferences.edit();
+        sessionStore = SessionStore.get(context);
+        if (sharedPreferences.contains(LEGACY_KEY_AUTH_TOKEN)
+                || sharedPreferences.contains(String.valueOf(R.string.s_pref_loggedin_user_id))) {
+            editor.remove(LEGACY_KEY_AUTH_TOKEN)
+                    .remove(String.valueOf(R.string.s_pref_loggedin_user_id))
+                    .apply();
+        }
     }
 
 
@@ -54,15 +61,14 @@ public class AppPreference {
         return sharedPreferences.getString(String.valueOf(R.string.s_pref_email), "email");
     }
 
-    // For logged-in user ID
+    // For logged-in user ID (kept in the encrypted session store)
     public void setLoggedinuserId(int userId) {
-        editor.putInt(String.valueOf(R.string.s_pref_loggedin_user_id), userId);
-        editor.apply();
+        sessionStore.saveUserId(userId);
     }
 
     public int getLoggedinuserId() {
-        return sharedPreferences.getInt(String.valueOf(R.string.s_pref_loggedin_user_id), -1);
         // -1 is a default value in case the key is not found
+        return sessionStore.getUserId();
     }
 
     //For email
@@ -70,17 +76,18 @@ public class AppPreference {
         editor.putString(String.valueOf(R.string.s_pref_date), date);
         editor.commit();
     }
-    public void setauthToken(String authToken) {
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(KEY_AUTH_TOKEN, authToken);
-        editor.apply();
-    }
      public String getCreDate(){
         return sharedPreferences.getString(String.valueOf(R.string.s_pref_date), "date");
     }
+    /** Raw bank API token from the encrypted session store ("" when logged out). */
     public String getauthToken() {
-        // Retrieve the authToken from SharedPreferences
-        return sharedPreferences.getString(KEY_AUTH_TOKEN, DEFAULT_AUTH_TOKEN);
+        String token = sessionStore.getToken();
+        return token != null ? token : "";
+    }
+
+    /** Clears the encrypted API session (token, expiry, username, user id). */
+    public void clearSession() {
+        sessionStore.clear();
     }
 
     // For TOAST Message for response

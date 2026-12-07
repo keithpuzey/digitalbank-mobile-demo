@@ -1,127 +1,188 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/login_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="10dp"
-    tools:context=".Fragments.LoginFragment">
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true">
 
-    <!-- Toolbar with Settings Cog -->
-
-    <!-- Logo -->
-
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="74dp"
-        android:layout_marginTop="16dp"
-        android:background="@color/light_gray"
-        android:elevation="4dp"
-        android:paddingEnd="8dp"
-        android:theme="@style/ThemeOverlay.AppCompat.ActionBar">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <!-- Toolbar (server settings cog) -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/transparent"
+            android:contentInsetStart="0dp"
+            app:contentInsetStart="0dp">
+
+            <ImageButton
+                android:id="@+id/cogIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/settings_server_urls"
+                android:src="@drawable/baseline_settings_24"
+                app:tint="?attr/colorOnSurfaceVariant" />
+        </androidx.appcompat.widget.Toolbar>
+
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/ic_logo"
+            android:layout_width="220dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/dblogo"/>
 
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/login_title"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_weight="1"
-            android:textColor="@android:color/white"
-            android:textSize="20sp" />
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/login_title"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="26sp" />
 
-        <ImageButton
-            android:id="@+id/cogIcon"
-            android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/login_subtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="Settings Cog Icon"
-            android:focusable="true"
-            android:padding="12dp"
-            android:src="@drawable/baseline_settings_24"
-            android:tint="@android:color/white" />
-    </androidx.appcompat.widget.Toolbar>
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/login_subtitle"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <ImageView
-        android:id="@+id/ic_logo"
-        android:layout_width="300dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="36dp"
-        android:layout_gravity="center"
-        android:src="@drawable/dblogo"
-        android:contentDescription="DB Logo" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/login_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp">
 
-    <!-- Email Input -->
-    <EditText
-        android:id="@+id/emailInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="85dp"
-        android:hint="Enter User Name"
-        android:inputType="textEmailAddress"
-        android:contentDescription="Enter Email Address" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-    <!-- Password Input -->
-    <EditText
-        android:id="@+id/passwordInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:hint="Enter Password"
-        android:inputType="textPassword"
-        android:contentDescription="Enter Password" />
+                <!-- Email -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/emailInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter User Name"
+                    app:startIconDrawable="@drawable/ic_person">
 
-    <!-- Login Button -->
-    <Button
-        android:id="@+id/loginBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="20dp"
-        android:background="@color/colorPrimary"
-        android:text="L o g i n"
-        android:textColor="#fff"
-        android:textSize="16sp"
-        android:contentDescription="Login Button" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/emailInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="username" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Register Text -->
-    <TextView
-        android:id="@+id/registerTV"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="30dp"
-        android:gravity="center_horizontal"
-        android:text="Don't have an account? Sign Up Here!"
-        android:contentDescription="Click here to register new account" />
+                <!-- Password -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/passwordInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Enter Password"
+                    app:endIconMode="password_toggle"
+                    app:startIconDrawable="@drawable/ic_lock_outline">
 
-    <!-- Biometric Button -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:layout_gravity="center"
-        android:gravity="center">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/passwordInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:importantForAutofill="yes"
+                        android:autofillHints="password" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-        <ImageButton
-            android:id="@+id/biometricBtn"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_gravity="center"
-            android:background="@drawable/ic_fingerprint"
-            android:contentDescription="Biometric Login"
-            android:textColor="#fff"
-            android:textSize="16sp" />
-    </FrameLayout>
+                <!-- Login -->
+                <Button
+                    android:id="@+id/loginBtn"
+                    style="@style/Widget.DigitalBank.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Login"/>
 
-    <!-- Version Text -->
-    <TextView
-        android:id="@+id/versionTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Version 1.8.0"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="10dp" />
+                <!-- Enable PIN -->
+                <TextView
+                    android:id="@+id/enablePinText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="Enable PIN"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-</LinearLayout>
+        <!-- Register -->
+        <TextView
+            android:id="@+id/registerTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:text="Don't have an account? Sign Up Here!"
+            android:textColor="?attr/colorPrimary"/>
+
+        <!-- Biometrics -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="12dp">
+
+            <ImageButton
+                android:id="@+id/biometricBtn"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center"
+                android:background="@drawable/round_button"
+                android:contentDescription="@string/login_biometric"
+                android:padding="16dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_fingerprint"
+                app:tint="?attr/colorPrimary"/>
+        </FrameLayout>
+
+        <!-- Version -->
+        <TextView
+            android:id="@+id/versionTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Version 1.8.1"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"/>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

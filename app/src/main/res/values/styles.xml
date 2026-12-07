@@ -1,13 +1,284 @@
 <resources>
 
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="android:displayOptions"></item>
+    <!-- ===== Shapes ===== -->
+    <style name="ShapeAppearance.DigitalBank.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_card</item>
+    </style>
 
+    <style name="ShapeAppearance.DigitalBank.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_button</item>
+    </style>
+
+    <!-- ===== Cards ===== -->
+    <!-- Flat card: no elevation, 1dp border, 14dp corners. Default for every MaterialCardView. -->
+    <style name="Widget.DigitalBank.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="strokeColor">@color/db_outline</item>
+        <item name="strokeWidth">@dimen/card_stroke</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DigitalBank.Card</item>
+        <item name="cardPreventCornerOverlap">true</item>
+    </style>
+
+    <!-- Large tappable tile card (Pay / Plan hubs). -->
+    <style name="Widget.DigitalBank.Card.Tile">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:checkable">false</item>
+        <item name="rippleColor">?attr/colorControlHighlight</item>
+    </style>
+
+    <!-- ===== Buttons ===== -->
+    <style name="Widget.DigitalBank.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DigitalBank.Button</item>
+    </style>
+
+    <!-- Primary = filled brand blue (same as default). -->
+    <style name="Widget.DigitalBank.Button.Primary" />
+
+    <!-- Secondary = outlined. -->
+    <style name="Widget.DigitalBank.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="strokeColor">@color/db_outline_strong</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DigitalBank.Button</item>
+    </style>
+
+    <!-- Tonal = light primary container (toggle "selected" state, soft actions). -->
+    <style name="Widget.DigitalBank.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+        <item name="iconTint">?attr/colorOnPrimaryContainer</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DigitalBank.Button</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Button.Danger" parent="Widget.DigitalBank.Button">
+        <item name="backgroundTint">?attr/colorError</item>
+        <item name="android:textColor">?attr/colorOnError</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DigitalBank.Button</item>
+    </style>
+
+    <!-- Quick action on the navy hero: white tonal circle-ish button with icon on top. -->
+    <style name="Widget.DigitalBank.Button.HeroAction" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="iconGravity">top</item>
+        <item name="iconPadding">4dp</item>
+        <item name="iconSize">22dp</item>
+        <item name="iconTint">@color/white</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@color/brand_navy_2</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DigitalBank.Card</item>
+    </style>
+
+    <!-- ===== Inputs ===== -->
+    <style name="Widget.DigitalBank.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_input</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <style name="Widget.DigitalBank.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_input</item>
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Plain EditText / Spinner styled like an outlined field (for legacy layouts). -->
+    <style name="Widget.DigitalBank.EditText" parent="">
+        <item name="android:background">@drawable/input_background</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- ===== Chips / pills ===== -->
+    <style name="Widget.DigitalBank.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">@dimen/radius_pill</item>
+    </style>
+
+    <!-- Status pill: small rounded label. Use a tone variant or Tone.applyPill(view, tone) at runtime. -->
+    <style name="Widget.DigitalBank.Pill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:backgroundTint">@color/tone_neutral_bg</item>
+        <item name="android:textColor">@color/tone_neutral_fg</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Pill.Success">
+        <item name="android:backgroundTint">@color/tone_success_bg</item>
+        <item name="android:textColor">@color/tone_success_fg</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Pill.Warning">
+        <item name="android:backgroundTint">@color/tone_warning_bg</item>
+        <item name="android:textColor">@color/tone_warning_fg</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Pill.Danger">
+        <item name="android:backgroundTint">@color/tone_danger_bg</item>
+        <item name="android:textColor">@color/tone_danger_fg</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Pill.Info">
+        <item name="android:backgroundTint">@color/tone_info_bg</item>
+        <item name="android:textColor">@color/tone_info_fg</item>
+    </style>
+
+    <style name="Widget.DigitalBank.Pill.Primary">
+        <item name="android:backgroundTint">@color/tone_primary_bg</item>
+        <item name="android:textColor">@color/tone_primary_fg</item>
+    </style>
+
+    <!-- ===== Text ===== -->
+    <style name="TextAppearance.DigitalBank.Display" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.DigitalBank.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.DigitalBank.Body" parent="TextAppearance.Material3.BodyMedium" />
+
+    <style name="TextAppearance.DigitalBank.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.DigitalBank.Amount" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- Section heading above a card/list ("Recent activity"). -->
+    <style name="Widget.DigitalBank.SectionTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_xl</item>
+        <item name="android:layout_marginBottom">@dimen/space_s</item>
+        <item name="android:textAppearance">@style/TextAppearance.DigitalBank.Title</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <!-- Small label above a legacy input ("Amount"). -->
+    <style name="Widget.DigitalBank.FieldLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- ===== Bars ===== -->
+    <style name="Widget.DigitalBank.Toolbar" parent="Widget.Material3.Toolbar.Surface">
+        <item name="titleTextAppearance">@style/TextAppearance.DigitalBank.Title</item>
+        <item name="android:background">?attr/colorSurface</item>
+    </style>
+
+    <style name="Widget.DigitalBank.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.DigitalBank.BottomNavigation.ActiveIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.DigitalBank.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <!-- Icon bubble: tinted circle behind an icon (list rows, stat tiles, notifications). -->
+    <style name="Widget.DigitalBank.IconBubble" parent="">
+        <item name="android:layout_width">@dimen/icon_bubble</item>
+        <item name="android:layout_height">@dimen/icon_bubble</item>
+        <item name="android:background">@drawable/bg_icon_bubble</item>
+        <item name="android:backgroundTint">@color/tone_primary_bg</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">@color/tone_primary_fg</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <!-- Tappable menu / settings row: leading icon + label. -->
+    <style name="Widget.DigitalBank.MenuRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="drawableTint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- ===== Legacy (PIN screen) ===== -->
+    <style name="PinDot">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:background">@drawable/pin_dot_empty</item>
+    </style>
+
+    <style name="PinKey">
+        <item name="android:layout_width">0dp</item>   <!-- IMPORTANT -->
+        <item name="android:layout_height">64dp</item> <!-- slightly smaller -->
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/keypad_button</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
     </style>
 
 </resources>

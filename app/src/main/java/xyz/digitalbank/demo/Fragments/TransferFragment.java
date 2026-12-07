@@ -8,8 +8,9 @@ import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
-import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -34,7 +35,6 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
-import com.google.gson.Gson;
 import com.googlecode.tesseract.android.TessBaseAPI;
 
 import java.io.File;
@@ -43,17 +43,22 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import xyz.digitalbank.demo.Activity.MainActivity;
+import xyz.digitalbank.demo.Extras.Money;
 import xyz.digitalbank.demo.Model.AccountInfo;
 import xyz.digitalbank.demo.Model.DepositRequest;
 import xyz.digitalbank.demo.Model.UserAccountResponse;
 import xyz.digitalbank.demo.R;
+import xyz.digitalbank.demo.Services.ApiErrors;
 import xyz.digitalbank.demo.Services.RetrofitClient;
 
 public class TransferFragment extends Fragment {
@@ -67,13 +72,13 @@ public class TransferFragment extends Fragment {
     private EditText descriptionEditText;
     private EditText amountEditText;
 
-    private String authToken;
-    private int loggedinuserId;
-
     private TessBaseAPI tessBaseAPI;
-    private TesseractOCRAsyncTask ocrAsyncTask;
     private Context context;
-    private boolean isOCRInitialized = false;
+    private volatile boolean isOCRInitialized = false;
+
+    // Replaces the deprecated AsyncTasks: background work on one thread, results posted to the main thread.
+    private final ExecutorService backgroundExecutor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private static final int REQUEST_IMAGE_CAPTURE = 1;
     private static final int REQUEST_CAMERA_PERMISSION = 2;
@@ -89,12 +94,7 @@ public class TransferFragment extends Fragment {
     private TextView logoutLinkTextView;
 
     private boolean isValidAmount(String amountStr) {
-        try {
-            double amount = Double.parseDouble(amountStr);
-            return amount >= 0;
-        } catch (NumberFormatException e) {
-            return false;
-        }
+        return Money.isWellFormed(amountStr);
     }
 
     @Override
@@ -105,7 +105,17 @@ public class TransferFragment extends Fragment {
 
         setTesseractDebugLevel(3);
         redirectTesseractLogging();
-        new InitOCRAsyncTask().execute();
+        backgroundExecutor.execute(() -> {
+            copyTrainedData();
+            initializeOCR();
+        });
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        mainHandler.removeCallbacksAndMessages(null);
+        backgroundExecutor.shutdown();
     }
 
     private void setTesseractDebugLevel(int level) {
@@ -194,17 +204,16 @@ public class TransferFragment extends Fragment {
             }
 
             int selectedAccountId = selectedAccount.getId();
-            loggedinuserId = ((MainActivity) requireActivity()).getLoggedinuserId();
-            authToken = MainActivity.appPreference.getauthToken();
 
             String amountStr = amountEditText.getText().toString().trim();
             String description = descriptionEditText.getText().toString().trim();
 
-            if (!TextUtils.isEmpty(amountStr) && isValidAmount(amountStr)) {
-                double amount = Double.parseDouble(amountStr);
-                transferFunds(loggedinuserId, authToken, amount, selectedAccountId, isCredit, description);
+            String amountError = Money.validateAmount(amountStr);
+            if (amountError == null) {
+                BigDecimal amount = Money.parseAmount(amountStr);
+                transferFunds(amount, selectedAccountId, isCredit, description);
             } else {
-                Toast.makeText(requireContext(), "Please enter a valid amount", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), amountError, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -230,16 +239,16 @@ public class TransferFragment extends Fragment {
         if (creditBtn != null && debitBtn != null) {
             if (creditSelected) {
                 creditBtn.setBackgroundResource(R.drawable.toggle_selected);
-                creditBtn.setTextColor(android.graphics.Color.parseColor("#1254C5"));
+                creditBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_primary_container));
 
                 debitBtn.setBackgroundResource(R.drawable.toggle_default);
-                debitBtn.setTextColor(android.graphics.Color.parseColor("#24314F"));
+                debitBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_surface));
             } else {
                 debitBtn.setBackgroundResource(R.drawable.toggle_selected);
-                debitBtn.setTextColor(android.graphics.Color.parseColor("#1254C5"));
+                debitBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_primary_container));
 
                 creditBtn.setBackgroundResource(R.drawable.toggle_default);
-                creditBtn.setTextColor(android.graphics.Color.parseColor("#24314F"));
+                creditBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_surface));
             }
         }
     }
@@ -270,8 +279,11 @@ public class TransferFragment extends Fragment {
 
     private void performOCR(Bitmap imageBitmap) {
         if (isOCRInitialized) {
-            ocrAsyncTask = new TesseractOCRAsyncTask(requireContext());
-            ocrAsyncTask.execute(imageBitmap);
+            Context appContext = requireContext().getApplicationContext();
+            backgroundExecutor.execute(() -> {
+                Pair<String, String> result = recognizeCheque(appContext, imageBitmap);
+                mainHandler.post(() -> onOcrResult(result));
+            });
         } else {
             Toast.makeText(context, "OCR engine is not initialized", Toast.LENGTH_SHORT).show();
         }
@@ -303,7 +315,7 @@ public class TransferFragment extends Fragment {
 
     private void initializeOCR() {
         tessBaseAPI = new TessBaseAPI();
-        String dataPath = requireActivity().getFilesDir().getAbsolutePath();
+        String dataPath = context.getFilesDir().getAbsolutePath();
         String lang = "eng";
         String tessDataPath = dataPath + "/tessdata/";
         File tessDataFolder = new File(tessDataPath);
@@ -341,28 +353,30 @@ public class TransferFragment extends Fragment {
 
         accountInfoList.clear();
 
-        authToken = MainActivity.appPreference.getauthToken();
-        loggedinuserId = ((MainActivity) requireActivity()).getLoggedinuserId();
-
-        getUserAccounts(authToken, loggedinuserId);
+        getUserAccounts();
     }
 
-    private void getUserAccounts(String authToken, int loggedinuserId) {
+    private void getUserAccounts() {
         RetrofitClient.getServiceApi(context)
-                .getUserAccounts(loggedinuserId, authToken)
+                .getMyAccounts()
                 .enqueue(new Callback<List<UserAccountResponse>>() {
                     @Override
                     public void onResponse(Call<List<UserAccountResponse>> call, Response<List<UserAccountResponse>> response) {
+                        if (!isAdded()) {
+                            return;
+                        }
                         if (response.isSuccessful() && response.body() != null) {
                             displayUserAccounts(response.body(), accountSpinner);
-                        } else {
-                            MainActivity.appPreference.showToast("Failed to retrieve user accounts");
+                        } else if (!ApiErrors.isSessionError(response.code())) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Failed to retrieve user accounts"));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<List<UserAccountResponse>> call, Throwable t) {
-                        MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
+                        if (isAdded()) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(t, "Failed to retrieve user accounts"));
+                        }
                     }
                 });
     }
@@ -373,7 +387,7 @@ public class TransferFragment extends Fragment {
         for (UserAccountResponse account : userAccounts) {
             int accountId = account.getId();
             String accountName = account.getName();
-            double currentBalance = Double.parseDouble(String.valueOf(account.getCurrentBalance()));
+            BigDecimal currentBalance = account.getCurrentBalance();
             int accountNumber = account.getAccountNumber();
 
             AccountInfo accountInfo = new AccountInfo(
@@ -396,38 +410,34 @@ public class TransferFragment extends Fragment {
         accountSpinner.setAdapter(adapter);
     }
 
-    private void transferFunds(int userId, String authToken, double amount, int toAccountId, boolean isCredit, String description) {
+    private void transferFunds(BigDecimal amount, int toAccountId, boolean isCredit, String description) {
         DepositRequest depositRequest = new DepositRequest();
         depositRequest.setAmount(amount);
         depositRequest.setToAccountId(toAccountId);
         depositRequest.setTransactionTypeCode(isCredit ? "RFD" : "DBT");
         depositRequest.setDescription(description);
 
-        Gson gson = new Gson();
-        String jsonBody = gson.toJson(depositRequest);
-        Log.d(TAG, "JSON Request Body: " + jsonBody);
-
         Context context = getContext();
 
         RetrofitClient.transferFunds(
                 toAccountId,
-                authToken,
-                "application/json",
                 depositRequest,
                 isCredit,
                 new Callback<Void>() {
                     @Override
                     public void onResponse(Call<Void> call, Response<Void> response) {
                         if (response.isSuccessful()) {
-                            Toast.makeText(requireContext(), "Update successful", Toast.LENGTH_SHORT).show();
-                        } else {
-                            MainActivity.appPreference.showToast("Update failed");
+                            if (isAdded()) {
+                                Toast.makeText(requireContext(), "Update successful", Toast.LENGTH_SHORT).show();
+                            }
+                        } else if (!ApiErrors.isSessionError(response.code())) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Update failed"));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<Void> call, Throwable t) {
-                        MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
+                        MainActivity.appPreference.showToast(ApiErrors.message(t, "Update failed"));
                     }
                 },
                 context
@@ -437,20 +447,6 @@ public class TransferFragment extends Fragment {
     public void updateUserAccounts(List<UserAccountResponse> accounts) {
         userAccounts.clear();
         userAccounts.addAll(accounts);
-    }
-
-    private class InitOCRAsyncTask extends AsyncTask<Void, Void, Void> {
-        @Override
-        protected Void doInBackground(Void... voids) {
-            copyTrainedData();
-            initializeOCR();
-            return null;
-        }
-
-        @Override
-        protected void onPostExecute(Void unused) {
-            super.onPostExecute(unused);
-        }
     }
 
     private void copyTrainedData() {
@@ -475,71 +471,61 @@ public class TransferFragment extends Fragment {
         }
     }
 
-    private class TesseractOCRAsyncTask extends AsyncTask<Bitmap, Void, Pair<String, String>> {
+    /** Runs on the background executor. */
+    private static Pair<String, String> recognizeCheque(Context context, Bitmap imageBitmap) {
+        int width = imageBitmap.getWidth();
+        int height = imageBitmap.getHeight();
 
-        private final Context context;
+        Rect amountROI = new Rect((int) (width * 2 / 3), 0, width, height);
+        Rect descriptionROI = new Rect(0, 0, (int) (width / 3), height);
 
-        public TesseractOCRAsyncTask(Context context) {
-            this.context = context;
+        Bitmap amountBitmap = Bitmap.createBitmap(
+                imageBitmap,
+                amountROI.left,
+                amountROI.top,
+                amountROI.width(),
+                amountROI.height()
+        );
+
+        Bitmap descriptionBitmap = Bitmap.createBitmap(
+                imageBitmap,
+                descriptionROI.left,
+                descriptionROI.top,
+                descriptionROI.width(),
+                descriptionROI.height()
+        );
+
+        TessBaseAPI amountTessBaseAPI = new TessBaseAPI();
+        TessBaseAPI descriptionTessBaseAPI = new TessBaseAPI();
+
+        amountTessBaseAPI.init(context.getFilesDir().getAbsolutePath(), "eng");
+        descriptionTessBaseAPI.init(context.getFilesDir().getAbsolutePath(), "eng");
+
+        amountTessBaseAPI.setImage(amountBitmap);
+        descriptionTessBaseAPI.setImage(descriptionBitmap);
+
+        String amountText = amountTessBaseAPI.getUTF8Text();
+        String descriptionText = descriptionTessBaseAPI.getUTF8Text();
+
+        amountTessBaseAPI.end();
+        descriptionTessBaseAPI.end();
+
+        return new Pair<>(amountText, descriptionText);
+    }
+
+    /** Runs on the main thread. */
+    private void onOcrResult(Pair<String, String> result) {
+        if (!isAdded() || amountEditText == null || descriptionEditText == null) {
+            return;
         }
+        String amountText = result.first;
+        String descriptionText = result.second;
 
-        @Override
-        protected Pair<String, String> doInBackground(Bitmap... bitmaps) {
-            Bitmap imageBitmap = bitmaps[0];
-
-            int width = imageBitmap.getWidth();
-            int height = imageBitmap.getHeight();
-
-            Rect amountROI = new Rect((int) (width * 2 / 3), 0, width, height);
-            Rect descriptionROI = new Rect(0, 0, (int) (width / 3), height);
-
-            Bitmap amountBitmap = Bitmap.createBitmap(
-                    imageBitmap,
-                    amountROI.left,
-                    amountROI.top,
-                    amountROI.width(),
-                    amountROI.height()
-            );
-
-            Bitmap descriptionBitmap = Bitmap.createBitmap(
-                    imageBitmap,
-                    descriptionROI.left,
-                    descriptionROI.top,
-                    descriptionROI.width(),
-                    descriptionROI.height()
-            );
-
-            TessBaseAPI amountTessBaseAPI = new TessBaseAPI();
-            TessBaseAPI descriptionTessBaseAPI = new TessBaseAPI();
-
-            amountTessBaseAPI.init(context.getFilesDir().getAbsolutePath(), "eng");
-            descriptionTessBaseAPI.init(context.getFilesDir().getAbsolutePath(), "eng");
-
-            amountTessBaseAPI.setImage(amountBitmap);
-            descriptionTessBaseAPI.setImage(descriptionBitmap);
-
-            String amountText = amountTessBaseAPI.getUTF8Text();
-            String descriptionText = descriptionTessBaseAPI.getUTF8Text();
-
-            amountTessBaseAPI.end();
-            descriptionTessBaseAPI.end();
-
-            return new Pair<>(amountText, descriptionText);
-        }
-
-        @Override
-        protected void onPostExecute(Pair<String, String> result) {
-            super.onPostExecute(result);
-
-            String amountText = result.first;
-            String descriptionText = result.second;
-
-            if (!TextUtils.isEmpty(amountText) && !TextUtils.isEmpty(descriptionText)) {
-                amountEditText.setText(amountText.trim());
-                descriptionEditText.setText(descriptionText.trim());
-            } else {
-                Toast.makeText(context, "Cheque Not Found", Toast.LENGTH_SHORT).show();
-            }
+        if (!TextUtils.isEmpty(amountText) && !TextUtils.isEmpty(descriptionText)) {
+            amountEditText.setText(amountText.trim());
+            descriptionEditText.setText(descriptionText.trim());
+        } else {
+            Toast.makeText(requireContext(), "Cheque Not Found", Toast.LENGTH_SHORT).show();
         }
     }
 }

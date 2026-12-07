@@ -2,10 +2,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item
-        android:id="@+id/action_loan"
-        android:title="Loan"
-        android:icon="@drawable/outline_savings_24"
-        app:showAsAction="ifRoom" />
+
 
 </menu>

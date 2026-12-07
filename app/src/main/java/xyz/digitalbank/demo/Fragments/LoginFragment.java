@@ -25,17 +25,20 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
-import java.io.IOException;
 import java.util.concurrent.Executor;
 
 import retrofit2.Call;
 import retrofit2.Callback;
-import retrofit2.HttpException;
 import retrofit2.Response;
 import xyz.digitalbank.demo.Activity.MainActivity;
 import xyz.digitalbank.demo.Constants.ConstantsManager;
-import xyz.digitalbank.demo.Model.User;
+import xyz.digitalbank.demo.Extras.SessionStore;
+import xyz.digitalbank.demo.Model.AuthRequest;
+import xyz.digitalbank.demo.Model.AuthResponse;
+import xyz.digitalbank.demo.Model.UserResponse;
 import xyz.digitalbank.demo.R;
+import xyz.digitalbank.demo.Services.ApiErrors;
+import xyz.digitalbank.demo.Services.AuthTokens;
 import xyz.digitalbank.demo.Services.MyInterface;
 import xyz.digitalbank.demo.Services.RetrofitClient;
 import xyz.digitalbank.demo.Services.ServiceApi;
@@ -144,6 +147,12 @@ public class LoginFragment extends Fragment {
             }
         });
 
+        TextView enablePinText = view.findViewById(R.id.enablePinText);
+
+        enablePinText.setOnClickListener(v -> {
+            ((MainActivity) requireActivity())
+                    .switchFragmentWithAnimation(new PinSetupFragment());
+        });
 
 
         biometricBtn.setOnClickListener(new View.OnClickListener() {
@@ -288,59 +297,78 @@ public class LoginFragment extends Fragment {
         } else if (Password.length() < 8) {
             MainActivity.appPreference.showToast("Password must be at least 8 characters long.");
         } else {
-            Call<User> userCall = serviceApi.doLogin(Email, Password);
-            userCall.enqueue(new Callback<User>() {
+            loginBtn.setEnabled(false);
+            RetrofitClient.getServiceApi(requireContext()).login(new AuthRequest(Email, Password)).enqueue(new Callback<AuthResponse>() {
                 @Override
-                public void onResponse(Call<User> call, Response<User> response) {
-                    if (response.body() != null) {
-                      //  Log.d("Response", "Response: " + response.body());
-
-                        ((MainActivity) requireActivity()).setEmail(Email);
-
-                        MainActivity.appPreference.setLoginStatus(true);
-                        Log.d("Login", " Login API Being Called");
-
-                        myInterface.login(response.body().getAuthToken(), Email);
-
+                public void onResponse(Call<AuthResponse> call, Response<AuthResponse> response) {
+                    if (!isAdded()) {
+                        return;
+                    }
+                    SessionStore session = SessionStore.get(requireContext());
+                    if (response.isSuccessful() && AuthTokens.store(session, response.body())) {
+                        session.saveUsername(Email);
+                        loadCurrentUser(Email);
                     } else {
-                        // Login failed
-                        MainActivity.appPreference.showToast("Error. Login Failed");
+                        loginBtn.setEnabled(true);
+                        // Login failed: bad credentials come back as 400 {"message": ...}
+                        String message = ApiErrors.message(response, "Error. Login Failed");
+                        MainActivity.appPreference.showToast(message);
                         emailInput.setText("");
                         passwordInput.setText("");
                     }
                 }
 
-
                 @Override
-                public void onFailure(Call<User> call, Throwable t) {
-                    // Handle failure
-                    Log.e("Login", "Error during login API call", t);
-
-                    if (t instanceof IOException) {
-                        // This exception is thrown for network-related issues
-                        showToast("Server is not available. Please check your internet connection.");
-                    } else if (t instanceof HttpException) {
-                        // This exception is thrown for HTTP error responses
-                        HttpException httpException = (HttpException) t;
-                        Response<?> response = httpException.response();
-                        if (response != null && response.errorBody() != null) {
-                            try {
-                                String errorBody = response.errorBody().string();
-                                Log.e("Login", "Error response: " + errorBody);
-                                // Handle the errorBody as needed
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        } else {
-                            showToast("Error during login. Please try again.");
-                        }
-                    } else {
-                        showToast("Error during login. Please try again.");
+                public void onFailure(Call<AuthResponse> call, Throwable t) {
+                    Log.e("Login", "Login API call failed: " + t.getClass().getSimpleName());
+                    if (!isAdded()) {
+                        return;
                     }
+                    loginBtn.setEnabled(true);
+                    showToast(ApiErrors.message(t, "Error during login. Please try again."));
                 }
-
-
             });
         }
+    }
+
+    /** Loads the logged-in user (GET api/v1/user) with the user's own token, then opens the profile. */
+    private void loadCurrentUser(String Email) {
+        RetrofitClient.getServiceApi(requireContext()).getCurrentUser().enqueue(new Callback<UserResponse>() {
+            @Override
+            public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
+                if (!isAdded()) {
+                    return;
+                }
+                loginBtn.setEnabled(true);
+                UserResponse user = response.body();
+                if (response.isSuccessful() && user != null) {
+                    String username = user.getUsername() != null ? user.getUsername() : Email;
+                    SessionStore.get(requireContext()).saveUser(user.getId(), username);
+
+                    MainActivity mainActivity = (MainActivity) requireActivity();
+                    mainActivity.setEmail(Email);
+                    mainActivity.setLoggedinuserId(user.getId());
+
+                    MainActivity.appPreference.setLoginStatus(true);
+                    Log.d("Login", " Login API Being Called");
+
+                    myInterface.login(SessionStore.get(requireContext()).getToken(), Email);
+                } else if (!ApiErrors.isSessionError(response.code())) {
+                    // 401 is handled globally (session cleared, back to login).
+                    SessionStore.get(requireContext()).clear();
+                    MainActivity.appPreference.showToast(ApiErrors.message(response, "Error. Login Failed"));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<UserResponse> call, Throwable t) {
+                if (!isAdded()) {
+                    return;
+                }
+                loginBtn.setEnabled(true);
+                SessionStore.get(requireContext()).clear();
+                showToast(ApiErrors.message(t, "Error during login. Please try again."));
+            }
+        });
     }
 }

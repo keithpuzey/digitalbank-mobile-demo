@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loan account card (LoanAccountsAdapter). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/loans_loan_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_m">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_l">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                style="@style/Widget.DigitalBank.IconBubble"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_account_balance" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_m"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/loans_loan_item_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Personal Loan" />
+
+                <TextView
+                    android:id="@+id/loans_loan_item_number"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+                    tools:text="Account 486130012" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/loans_balance_owed"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+        <TextView
+            android:id="@+id/loans_loan_item_balance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="$8,412.33" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/loans_loan_item_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:max="100"
+            app:indicatorColor="@color/brand_success"
+            app:trackColor="@color/db_outline"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="8dp"
+            tools:progress="35" />
+
+        <TextView
+            android:id="@+id/loans_loan_item_percent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+            tools:text="35% paid" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/loans_original_amount"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                <TextView
+                    android:id="@+id/loans_loan_item_original"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                    tools:text="$12,000.00" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/loans_rate"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                <TextView
+                    android:id="@+id/loans_loan_item_rate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                    tools:text="7.99% APR" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/loans_monthly_due"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                <TextView
+                    android:id="@+id/loans_loan_item_monthly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                    tools:text="$376.04" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/loans_make_payment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/loans_make_payment" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

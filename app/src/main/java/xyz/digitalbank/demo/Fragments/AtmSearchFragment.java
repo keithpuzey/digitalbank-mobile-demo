@@ -93,17 +93,7 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
         String MOCK_URL = ConstantsManager.getMockUrl(requireContext());
         responseTextView = view.findViewById(R.id.responseTextView);
         updateLocationButton = view.findViewById(R.id.updateLocationButton);
-      //  updateLocationButton = getView().findViewById(R.id.updateLocationButton);
 
-
-  //      ImageView toolbarImage = view.findViewById(R.id.toolbar_image);
-  //      toolbarImage.setOnClickListener(new View.OnClickListener() {
-  //          @Override
-  //          public void onClick(View v) {
-  //              showPopupMenu(v, toolbarImage);
-  //          }
-  //      });
-        ;
 
         View rootLayout = view.findViewById(R.id.atm_root_layout);
         if (rootLayout != null) {
@@ -264,101 +254,102 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
         getIpAddress();
     }
     private void getLocationAndMakeRequest() {
-        // Get the location manager
-        LocationManager locationManager = (LocationManager) requireActivity().getSystemService(Context.LOCATION_SERVICE);
+        LocationManager locationManager =
+                (LocationManager) requireActivity().getSystemService(Context.LOCATION_SERVICE);
 
-        // Check if permissions are granted
-        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED &&
-                ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+        if (locationManager == null) {
+            Toast.makeText(requireContext(), "Location service unavailable", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            // Check if GPS and network location providers are enabled
-            if (locationManager != null &&
-                    locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) &&
-                    locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
 
-                // Request location updates with a minimum time interval of 0 milliseconds and a minimum distance interval of 0 meters
-                locationManager.requestLocationUpdates(
-                        LocationManager.NETWORK_PROVIDER,
-                        0,  // Minimum time interval in milliseconds
-                        0,  // Minimum distance interval in meters
-                        new LocationListener() {
-                            @Override
-                            public void onLocationChanged(Location location) {
-                                // Unregister the listener to receive location updates only once
-                                locationManager.removeUpdates(this);
+            ActivityCompat.requestPermissions(
+                    requireActivity(),
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    REQUEST_LOCATION_PERMISSION
+            );
+            return;
+        }
 
-                                // Check if the obtained location matches the specific coordinates
-                                double targetLatitude = 37.2430548;
-                                double targetLongitude = -115.7930198;
+        if (!locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            Toast.makeText(requireContext(),
+                    "GPS is disabled. Please enable location services.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
 
-                                if (location.getLatitude() == targetLatitude && location.getLongitude() == targetLongitude) {
-                                    // Location matches the target coordinates, call your function here
-                                    area51Location();
-                                } else {
-                                    // Location obtained, make network request
-                                    double latitude = location.getLatitude();
-                                    double longitude = location.getLongitude();
-                                    String apiUrl = ConstantsManager.getMockUrl(requireContext()) + "gps?type=atm&lat=" + latitude + "&lon=" + longitude;
+        responseTextView.setVisibility(View.VISIBLE);
+        responseTextView.setText("Getting GPS location...");
 
-                                    // Perform network request on a separate thread
-                                    new Thread(() -> {
-                                        try {
-                                            URL url = new URL(apiUrl);
+        try {
+            locationManager.requestLocationUpdates(
+                    LocationManager.GPS_PROVIDER,
+                    0,
+                    0,
+                    new LocationListener() {
+                        @Override
+                        public void onLocationChanged(@NonNull Location location) {
+                            locationManager.removeUpdates(this);
 
-                                            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-                                            connection.setRequestMethod("GET");
+                            double latitude = location.getLatitude();
+                            double longitude = location.getLongitude();
 
-                                            // Read the response code
-                                            int responseCode = connection.getResponseCode();
+                            String apiUrl = ConstantsManager.getMockUrl(requireContext())
+                                    + "gps?type=atm&lat=" + latitude + "&lon=" + longitude;
 
-                                            if (responseCode == HttpURLConnection.HTTP_OK) {
-                                                // Read the response
-                                                InputStream inputStream = connection.getInputStream();
-                                                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-                                                StringBuilder response = new StringBuilder();
-                                                String line;
-                                                while ((line = bufferedReader.readLine()) != null) {
-                                                    response.append(line);
-                                                }
+                            new Thread(() -> {
+                                try {
+                                    URL url = new URL(apiUrl);
+                                    HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+                                    connection.setRequestMethod("GET");
 
-                                                // Process the response
-                                                processgpsApiResponse(response.toString());
+                                    int responseCode = connection.getResponseCode();
 
-                                            } else {
-                                                // Handle HTTP error response
-                                                requireActivity().runOnUiThread(() -> {
-                                                    handleError("HTTP Error: " + responseCode);
-                                                });
-                                            }
+                                    if (responseCode == HttpURLConnection.HTTP_OK) {
+                                        InputStream inputStream = connection.getInputStream();
+                                        BufferedReader bufferedReader =
+                                                new BufferedReader(new InputStreamReader(inputStream));
+                                        StringBuilder response = new StringBuilder();
+                                        String line;
 
-                                            // Close connections
-                                            connection.disconnect();
-
-                                        } catch (IOException e) {
-                                            e.printStackTrace();
+                                        while ((line = bufferedReader.readLine()) != null) {
+                                            response.append(line);
                                         }
-                                    }).start();
+
+                                        bufferedReader.close();
+                                        inputStream.close();
+                                        connection.disconnect();
+
+                                        processgpsApiResponse(response.toString());
+                                    } else {
+                                        requireActivity().runOnUiThread(() ->
+                                                handleError("HTTP Error: " + responseCode));
+                                    }
+                                } catch (IOException e) {
+                                    requireActivity().runOnUiThread(() ->
+                                            handleError("Network error: " + e.getMessage()));
                                 }
-                            }
+                            }).start();
+                        }
 
-                            @Override
-                            public void onStatusChanged(String provider, int status, Bundle extras) {
-                            }
+                        @Override
+                        public void onStatusChanged(String provider, int status, Bundle extras) { }
 
-                            @Override
-                            public void onProviderEnabled(String provider) {
-                            }
+                        @Override
+                        public void onProviderEnabled(@NonNull String provider) { }
 
-                            @Override
-                            public void onProviderDisabled(String provider) {
-                            }
-                        });
-            } else {
-                // Handle case when providers are not enabled
-            }
-        } else {
-            // Request location permissions
-            ActivityCompat.requestPermissions(requireActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, REQUEST_LOCATION_PERMISSION);
+                        @Override
+                        public void onProviderDisabled(@NonNull String provider) {
+                            Toast.makeText(requireContext(),
+                                    "GPS provider disabled",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    }
+            );
+        } catch (SecurityException e) {
+            Toast.makeText(requireContext(), "Location permission error", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -420,7 +411,7 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
 
                 // Load the cell tower icon drawable
                 Drawable drawable = ResourcesCompat.getDrawable(getResources(), R.drawable.outline_gps_fixed_24, null);
-                drawable.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN);
+                drawable.setColorFilter(ContextCompat.getColor(requireContext(), R.color.db_primary), PorterDuff.Mode.SRC_IN);
 
                 if (drawable != null) {
                     // Set bounds for the drawable
@@ -451,9 +442,9 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
 
                     // Set the combined text and image to the TextView
                     responseTextView.setText(spannableBuilder);
-                    responseTextView.setTextColor(Color.rgb(24, 29, 47));
+                    responseTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_surface));
                     responseTextView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-                    responseTextView.setBackgroundColor(Color.rgb(217, 217, 214));
+                    responseTextView.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.db_surface));
                 }
             });
 
@@ -625,7 +616,7 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
 
                                     // Load the cell tower icon drawable
                                     Drawable drawable = ResourcesCompat.getDrawable(getResources(), R.drawable.outline_cell_tower_24, null);
-                                    drawable.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN);
+                                    drawable.setColorFilter(ContextCompat.getColor(requireContext(), R.color.db_primary), PorterDuff.Mode.SRC_IN);
 
 
 
@@ -661,10 +652,10 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
 
                                         // Set the combined text and image to the TextView
                                         responseTextView.setText(spannableBuilder);
-                                        responseTextView.setTextColor(Color.rgb(24,29,47));
+                                        responseTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_surface));
                                         //  responseTextView.setGravity(Gravity.LEFT);
                                         responseTextView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-                                        responseTextView.setBackgroundColor(Color.rgb(217,217,214));
+                                        responseTextView.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.db_surface));
 
                                     } else {
 
@@ -710,7 +701,7 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
         input.setInputType(InputType.TYPE_CLASS_TEXT);
         // Set text color for the EditText
 
-        input.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorPrimary));
+        input.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_surface));
 
 
         builder.setView(input);
@@ -820,7 +811,7 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
 
                 TextView responseTextView = view.findViewById(R.id.responseTextView);
                 Drawable drawable = ResourcesCompat.getDrawable(getResources(), R.drawable.outline_search_24, null);
-                drawable.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN);
+                drawable.setColorFilter(ContextCompat.getColor(requireContext(), R.color.db_primary), PorterDuff.Mode.SRC_IN);
 
 
                 // Check if the drawable is loaded successfully
@@ -854,10 +845,10 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
 
                     // Set the combined text and image to the TextView
                     responseTextView.setText(spannableBuilder);
-                    responseTextView.setTextColor(Color.rgb(24,29,47));
+                    responseTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.db_on_surface));
                     //  responseTextView.setGravity(Gravity.LEFT);
                     responseTextView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-                    responseTextView.setBackgroundColor(Color.rgb(217,217,214));
+                    responseTextView.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.db_surface));
                     responseTextView.setVisibility(View.VISIBLE);
 
                 } else {

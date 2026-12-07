@@ -4,21 +4,23 @@ package xyz.digitalbank.demo.Constants;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import xyz.digitalbank.demo.Fragments.DashboardFragment;
 
 public class ConstantsManager {
 
     public static final String SHARED_PREF_NAME = "app_constants";
     private static final String KEY_BASE_URL = "base_url";
     private static final String KEY_MOCK_URL = "mock_url";
+    // Old cleartext defaults that may still be saved on upgraded installs; treat them as "use the new default".
+    private static final String LEGACY_DEFAULT_BASE_URL = "http://dbankdemo.com/bank/";
+    private static final String LEGACY_DEFAULT_MOCK_URL = "http://dbmobile322871.mock.blazemeter.com/";
 
     private static SharedPreferences getSharedPreferences(Context context) {
         return context.getSharedPreferences(SHARED_PREF_NAME, Context.MODE_PRIVATE);
     }
 
     public static String getBaseUrl(Context context) {
-        String url = getSharedPreferences(context).getString(KEY_BASE_URL, "http://dbankdemo.com/bank/");
-        if (url == null) url = "http://dbankdemo.com/bank/";
+        String url = getSharedPreferences(context).getString(KEY_BASE_URL, Constant.baseUrl.DEFAULT_BASE_URL);
+        if (url == null || url.equals(LEGACY_DEFAULT_BASE_URL)) url = Constant.baseUrl.DEFAULT_BASE_URL;
         // Ensure it ends with /
         if (!url.endsWith("/")) url += "/";
         return url;
@@ -43,7 +45,9 @@ public class ConstantsManager {
 
 
     public static String getMockUrl(Context context) {
-        return getSharedPreferences(context).getString(KEY_MOCK_URL, "http://dbmobile322871.mock.blazemeter.com/");
+        String url = getSharedPreferences(context).getString(KEY_MOCK_URL, Constant.baseUrl.DEFAULT_MOCK_URL);
+        if (url == null || url.equals(LEGACY_DEFAULT_MOCK_URL)) url = Constant.baseUrl.DEFAULT_MOCK_URL;
+        return url;
     }
 
 

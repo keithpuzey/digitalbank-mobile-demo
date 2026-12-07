@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Material 3 app theme ("refreshed look", matches the web app). Night colors live in values-night/colors.xml. -->
+    <style name="Base.AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/db_primary</item>
+        <item name="colorOnPrimary">@color/db_on_primary</item>
+        <item name="colorPrimaryContainer">@color/db_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/db_on_primary_container</item>
+        <item name="colorPrimaryDark">@color/brand_navy</item>
+        <item name="colorAccent">@color/db_secondary</item>
+        <item name="colorSecondary">@color/db_secondary</item>
+        <item name="colorOnSecondary">@color/db_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/db_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/db_on_secondary_container</item>
+        <item name="colorTertiary">@color/brand_navy</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorError">@color/db_error</item>
+        <item name="colorOnError">@color/db_on_error</item>
+        <item name="colorErrorContainer">@color/db_error_container</item>
+        <item name="colorOnErrorContainer">@color/db_on_error_container</item>
+        <item name="android:colorBackground">@color/db_background</item>
+        <item name="colorOnBackground">@color/db_on_surface</item>
+        <item name="colorSurface">@color/db_surface</item>
+        <item name="colorOnSurface">@color/db_on_surface</item>
+        <item name="colorSurfaceVariant">@color/db_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/db_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/db_surface</item>
+        <item name="colorSurfaceContainerLow">@color/db_surface</item>
+        <item name="colorSurfaceContainer">@color/db_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/db_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/db_surface_variant</item>
+        <item name="colorOutline">@color/db_outline_strong</item>
+        <item name="colorOutlineVariant">@color/db_outline</item>
+        <item name="android:textColorPrimary">@color/db_on_surface</item>
+        <item name="android:textColorSecondary">@color/db_on_surface_variant</item>
+
+        <item name="android:windowBackground">@color/db_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <item name="materialCardViewStyle">@style/Widget.DigitalBank.Card</item>
+        <item name="materialButtonStyle">@style/Widget.DigitalBank.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.DigitalBank.Button.Secondary</item>
+        <item name="borderlessButtonStyle">@style/Widget.DigitalBank.Button.Text</item>
+        <item name="textInputStyle">@style/Widget.DigitalBank.TextInputLayout</item>
+        <item name="toolbarStyle">@style/Widget.DigitalBank.Toolbar</item>
+        <item name="bottomNavigationStyle">@style/Widget.DigitalBank.BottomNavigation</item>
+        <item name="chipStyle">@style/Widget.DigitalBank.Chip</item>
+        <item name="materialSwitchStyle">@style/Widget.Material3.CompoundButton.MaterialSwitch</item>
+    </style>
+
+    <style name="AppTheme" parent="Base.AppTheme">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- Dark navy hero areas (Home header): light text/icons on navy. -->
+    <style name="ThemeOverlay.DigitalBank.Hero" parent="ThemeOverlay.Material3.Dark">
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/brand_navy</item>
+        <item name="colorOnSurface">@color/hero_text</item>
+        <item name="colorOnSurfaceVariant">@color/hero_text_muted</item>
+        <item name="android:textColorPrimary">@color/hero_text</item>
+        <item name="android:textColorSecondary">@color/hero_text_muted</item>
+    </style>
+</resources>

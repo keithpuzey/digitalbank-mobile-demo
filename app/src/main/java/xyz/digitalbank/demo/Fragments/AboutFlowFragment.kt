@@ -1,6 +1,5 @@
 package xyz.digitalbank.demo.Fragments
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -207,7 +206,9 @@ class AboutFlowFragment : Fragment() {
             if (!isYes) R.drawable.toggle_selected else R.drawable.toggle_default
         )
 
-        btnYesIntl.setTextColor(if (isYes) Color.parseColor("#1254C5") else Color.parseColor("#24314F"))
-        btnNoIntl.setTextColor(if (!isYes) Color.parseColor("#1254C5") else Color.parseColor("#24314F"))
+        val selected = ContextCompat.getColor(requireContext(), R.color.db_on_primary_container)
+        val normal = ContextCompat.getColor(requireContext(), R.color.db_on_surface)
+        btnYesIntl.setTextColor(if (isYes) selected else normal)
+        btnNoIntl.setTextColor(if (!isYes) selected else normal)
     }
 }

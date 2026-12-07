@@ -15,6 +15,7 @@ import xyz.digitalbank.demo.Activity.MainActivity;
 import android.app.PendingIntent;
 import android.app.AlarmManager;
 import xyz.digitalbank.demo.Constants.Constant;
+import okhttp3.HttpUrl;
 
 public class ConstantsEditActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -74,8 +75,8 @@ public class ConstantsEditActivity extends AppCompatActivity implements View.OnC
 
     private void resetConstants() {
         // Reset the values to the original ones
-        ConstantsManager.setBaseUrl(this, "http://dbankdemo.com/bank/");
-        ConstantsManager.setMockUrl(this, "http://dbmobile322871.mock.blazemeter.com/");
+        ConstantsManager.setBaseUrl(this, Constant.baseUrl.DEFAULT_BASE_URL);
+        ConstantsManager.setMockUrl(this, Constant.baseUrl.DEFAULT_MOCK_URL);
 
         // Reload the EditText fields with original values
         loadCurrentConstants();
@@ -85,8 +86,8 @@ public class ConstantsEditActivity extends AppCompatActivity implements View.OnC
 
     }
     private void updateConstants() {
-        String newBaseUrl = editTextBaseUrl.getText().toString();
-        String newMockUrl = editTextMockUrl.getText().toString();
+        String newBaseUrl = editTextBaseUrl.getText().toString().trim();
+        String newMockUrl = editTextMockUrl.getText().toString().trim();
 
         // Validate the input (optional)
         if (isValidUrl(newBaseUrl) && isValidUrl(newMockUrl)) {
@@ -119,7 +120,8 @@ public class ConstantsEditActivity extends AppCompatActivity implements View.OnC
         // Add your URL validation logic here
         // For example, you can use regular expressions to validate the URL format
         // This is just a placeholder method; replace it with your actual validation logic
-        return url != null && !url.isEmpty(); // Example: Validates if the URL is not empty
+        // Retrofit/OkHttp need an absolute http(s) URL; anything else would crash when the client is rebuilt.
+        return url != null && HttpUrl.parse(url.trim()) != null;
     }
 
 }

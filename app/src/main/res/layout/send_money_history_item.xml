@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Send Money history row (direction icon, counterparty, memo, date, signed amount, direction pill). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/send_money_history_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingTop="10dp"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="10dp"
+    tools:ignore="Overdraw">
+
+    <ImageView
+        android:id="@+id/send_money_history_item_icon"
+        style="@style/Widget.DigitalBank.IconBubble"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_arrow_upward" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/send_money_history_item_counterparty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Nicole S." />
+
+        <TextView
+            android:id="@+id/send_money_history_item_memo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Lunch" />
+
+        <TextView
+            android:id="@+id/send_money_history_item_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+            tools:text="Dec 7" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/send_money_history_item_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+            tools:text="-$25.00" />
+
+        <TextView
+            android:id="@+id/send_money_history_item_direction"
+            style="@style/Widget.DigitalBank.Pill"
+            android:layout_marginTop="4dp"
+            tools:text="Sent" />
+    </LinearLayout>
+</LinearLayout>

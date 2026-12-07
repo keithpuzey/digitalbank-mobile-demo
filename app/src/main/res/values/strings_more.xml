@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings and runtime ids for the Cards, Loans and Disputes screens (ui.more). -->
+<resources>
+    <!-- Ids assigned at runtime (tabs) -->
+    <item name="loans_tab_my" type="id" />
+    <item name="loans_tab_apply" type="id" />
+    <item name="loans_tab_applications" type="id" />
+
+    <!-- ===== Cards ===== -->
+    <string name="cards_intro">Freeze a card instantly, choose where it works and set daily limits.</string>
+    <string name="cards_empty_title">No cards yet</string>
+    <string name="cards_empty_text">Debit cards are issued automatically for checking accounts. Open a checking account to get a card.</string>
+    <string name="cards_cardholder">Cardholder</string>
+    <string name="cards_expires">Expires</string>
+    <string name="cards_status_active">Active</string>
+    <string name="cards_status_frozen">Frozen</string>
+    <string name="cards_status_replaced">Replaced</string>
+    <string name="cards_status_cancelled">Cancelled</string>
+    <string name="cards_freeze">Freeze card</string>
+    <string name="cards_unfreeze">Unfreeze card</string>
+    <string name="cards_frozen_hint">This card is frozen. New purchases and withdrawals are declined until you unfreeze it.</string>
+    <string name="cards_inactive_replaced">This card was replaced and can no longer be used.</string>
+    <string name="cards_inactive_cancelled">This card was cancelled and can no longer be used.</string>
+    <string name="cards_controls_title">Where this card works</string>
+    <string name="cards_switch_online">Online purchases</string>
+    <string name="cards_switch_international">International use</string>
+    <string name="cards_switch_atm">ATM withdrawals</string>
+    <string name="cards_switch_contactless">Contactless payments</string>
+    <string name="cards_limits_title">Daily limits</string>
+    <string name="cards_spend_limit">Daily spend limit</string>
+    <string name="cards_atm_limit">Daily ATM limit</string>
+    <string name="cards_save_limits">Save limits</string>
+    <string name="cards_report_lost">Report lost or stolen</string>
+    <string name="cards_report_title">Report card lost or stolen?</string>
+    <string name="cards_report_message">Your card ending in %1$s will be cancelled immediately and can\'t be used again. We\'ll issue a replacement card with a new number for the same account.</string>
+    <string name="cards_report_confirm">Cancel and replace</string>
+    <string name="cards_replaced_title">Replacement card issued</string>
+    <string name="cards_replaced_message">Your old card was cancelled. Your new card ends in %1$s.</string>
+    <string name="cards_frozen_message">Card ending in %1$s frozen</string>
+    <string name="cards_unfrozen_message">Card ending in %1$s unfrozen</string>
+    <string name="cards_conflict_message">This card\'s status already changed (%1$s). We refreshed your cards.</string>
+    <string name="cards_controls_saved">%1$s turned %2$s</string>
+    <string name="cards_on">on</string>
+    <string name="cards_off">off</string>
+    <string name="cards_limits_saved">Daily limits saved</string>
+    <string name="cards_limit_required">Enter a limit</string>
+    <string name="cards_item_description">%1$s card ending in %2$s, %3$s</string>
+
+    <!-- ===== Loans ===== -->
+    <string name="loans_tab_my_label">My loans</string>
+    <string name="loans_tab_apply_label">Apply</string>
+    <string name="loans_tab_applications_label">Applications</string>
+    <string name="loans_empty_title">No loans yet</string>
+    <string name="loans_empty_text">Personal, auto and home loans with an instant decision.</string>
+    <string name="loans_apply_for_loan">Apply for a loan</string>
+    <string name="loans_balance_owed">Balance owed</string>
+    <string name="loans_original_amount">Original amount</string>
+    <string name="loans_rate">Rate</string>
+    <string name="loans_monthly_due">Monthly due</string>
+    <string name="loans_percent_paid">%1$s%% paid</string>
+    <string name="loans_rate_value">%1$s%% APR</string>
+    <string name="loans_make_payment">Make a payment</string>
+    <string name="loans_loan_description">%1$s %2$s, balance owed %3$s</string>
+
+    <string name="loans_choose_product">1. Choose a loan</string>
+    <string name="loans_product_range">%1$s – %2$s · %3$d–%4$d months</string>
+    <string name="loans_configure">2. Amount and term</string>
+    <string name="loans_amount">Loan amount</string>
+    <string name="loans_amount_helper">Between %1$s and %2$s</string>
+    <string name="loans_term_label">Term</string>
+    <string name="loans_term_value">%1$d months</string>
+    <string name="loans_term_minus">Shorter term</string>
+    <string name="loans_term_plus">Longer term</string>
+    <string name="loans_quote_title">Your estimate</string>
+    <string name="loans_quote_monthly">Monthly payment</string>
+    <string name="loans_quote_total_interest">Total interest</string>
+    <string name="loans_quote_total_paid">Total paid</string>
+    <string name="loans_quote_rate">%1$s%% APR fixed</string>
+    <string name="loans_quote_hint">Enter an amount and term to see your payment.</string>
+    <string name="loans_quote_loading">Updating your estimate…</string>
+    <string name="loans_schedule_show">Show payment schedule (%1$d payments)</string>
+    <string name="loans_schedule_hide">Hide payment schedule</string>
+    <string name="loans_schedule_month">#</string>
+    <string name="loans_schedule_payment">Payment</string>
+    <string name="loans_schedule_principal">Principal</string>
+    <string name="loans_schedule_interest">Interest</string>
+    <string name="loans_schedule_balance">Balance</string>
+    <string name="loans_applicant">3. About you</string>
+    <string name="loans_annual_income">Annual income</string>
+    <string name="loans_monthly_debts">Monthly debt payments</string>
+    <string name="loans_monthly_debts_helper">Rent/mortgage, cards, other loans. Enter 0 if none.</string>
+    <string name="loans_employment">Employment status</string>
+    <string name="loans_purpose">Purpose (optional)</string>
+    <string name="loans_deposit_account">Deposit funds to</string>
+    <string name="loans_submit_application">Submit application</string>
+    <string name="loans_disclaimer">Submitting runs an instant decision. Approved loans are funded straight into the account you choose.</string>
+
+    <string name="loans_error_product">Choose a loan product</string>
+    <string name="loans_error_amount_invalid">Enter a valid amount</string>
+    <string name="loans_error_amount_low">The minimum for this loan is %1$s</string>
+    <string name="loans_error_amount_high">The maximum for this loan is %1$s</string>
+    <string name="loans_error_term">Choose a term between %1$d and %2$d months</string>
+    <string name="loans_error_debts">Enter 0 or a valid amount</string>
+    <string name="loans_error_employment">Choose your employment status</string>
+    <string name="loans_error_purpose">Purpose can be at most %1$d characters</string>
+    <string name="loans_error_account">Choose a checking account</string>
+    <string name="loans_error_no_checking">You need a checking account to receive a loan.</string>
+    <string name="loans_error_fix_fields">Please fix the highlighted fields.</string>
+
+    <string name="loans_result_funded_title">Approved &amp; funded</string>
+    <string name="loans_result_funded_message">%1$s was deposited to %2$s. Your first payment of %3$s is due next month.</string>
+    <string name="loans_result_pending_title">Under review</string>
+    <string name="loans_result_pending_message">Your application for %1$s needs a closer look. You\'ll get a notification when we decide.</string>
+    <string name="loans_result_declined_title">Not approved</string>
+    <string name="loans_result_declined_message">We couldn\'t approve this application.</string>
+    <string name="loans_result_view_loans">View my loans</string>
+    <string name="loans_result_view_applications">View applications</string>
+    <string name="loans_result_new">Start a new application</string>
+
+    <string name="loans_applications_empty_title">No applications</string>
+    <string name="loans_applications_empty_text">Loan applications you submit appear here with their decision.</string>
+    <string name="loans_application_amount_term">%1$s · %2$d months</string>
+    <string name="loans_application_date">Applied %1$s</string>
+    <string name="loans_application_dti">Debt-to-income %1$s%%</string>
+    <string name="loans_application_description">%1$s application %2$s, %3$s</string>
+    <string name="loans_detail_title">Application</string>
+    <string name="loans_detail_amount">Amount</string>
+    <string name="loans_detail_term">Term</string>
+    <string name="loans_detail_rate">Rate</string>
+    <string name="loans_detail_monthly">Monthly payment</string>
+    <string name="loans_detail_dti">Debt-to-income</string>
+    <string name="loans_detail_applied">Applied</string>
+    <string name="loans_detail_decided">Decided</string>
+    <string name="loans_detail_reason">Decision</string>
+    <string name="loans_detail_number">Application #%1$d</string>
+
+    <string name="loans_payment_title">Loan payment</string>
+    <string name="loans_payment_from">Pay from</string>
+    <string name="loans_payment_option_title">Amount</string>
+    <string name="loans_payment_monthly">Monthly payment (%1$s)</string>
+    <string name="loans_payment_payoff">Pay off the loan (%1$s)</string>
+    <string name="loans_payment_other">Other amount</string>
+    <string name="loans_payment_amount">Payment amount</string>
+    <string name="loans_payment_submit">Pay now</string>
+    <string name="loans_payment_error_account">Choose a checking account</string>
+    <string name="loans_payment_error_option">Choose how much to pay</string>
+    <string name="loans_payment_error_over_balance">The amount can\'t be more than the balance owed (%1$s)</string>
+    <string name="loans_payment_new_balance">Balance owed now: %1$s</string>
+    <string name="loans_payment_done">Done</string>
+    <string name="loans_payment_paid_off">Paid off</string>
+    <string name="loans_payment_not_found">This loan is no longer available.</string>
+
+    <!-- ===== Disputes ===== -->
+    <string name="disputes_intro">Don\'t recognize a charge, or were charged twice? Dispute a debit from the last 120 days.</string>
+    <string name="disputes_new_button">Dispute a transaction</string>
+    <string name="disputes_empty_title">No disputes</string>
+    <string name="disputes_empty_text">Transactions you dispute appear here while we review them.</string>
+    <string name="disputes_status_under_review">Under review</string>
+    <string name="disputes_reason_label">Reason: %1$s</string>
+    <string name="disputes_resolution">Resolution: %1$s</string>
+    <string name="disputes_refund">Refund transaction %1$s</string>
+    <string name="disputes_opened">Opened %1$s</string>
+    <string name="disputes_withdraw">Withdraw dispute</string>
+    <string name="disputes_withdraw_title">Withdraw this dispute?</string>
+    <string name="disputes_withdraw_message">We\'ll stop reviewing the charge for %1$s (%2$s). You can\'t dispute this transaction again.</string>
+    <string name="disputes_withdraw_confirm">Withdraw</string>
+    <string name="disputes_withdrawn">Dispute withdrawn</string>
+    <string name="disputes_item_description">Dispute for %1$s, %2$s, %3$s</string>
+    <string name="disputes_form_title">Dispute a transaction</string>
+    <string name="disputes_transaction">Transaction</string>
+    <string name="disputes_reason_title">What happened?</string>
+    <string name="disputes_details">Details</string>
+    <string name="disputes_details_helper_optional">Optional – anything that helps us review the charge.</string>
+    <string name="disputes_details_helper_required">Required when the reason is Other.</string>
+    <string name="disputes_submit">Submit dispute</string>
+    <string name="disputes_cancel">Cancel</string>
+    <string name="disputes_not_eligible">That transaction can\'t be disputed. It may already be disputed, be older than 120 days, or not be a debit from your account.</string>
+    <string name="disputes_no_eligible">There are no transactions you can dispute right now. Only debits from the last 120 days that aren\'t transfers or already disputed are eligible.</string>
+    <string name="disputes_error_transaction">Choose a transaction</string>
+    <string name="disputes_error_reason">Choose a reason</string>
+    <string name="disputes_error_details_required">Tell us what happened</string>
+    <string name="disputes_error_details_long">Details can be at most %1$d characters</string>
+    <string name="disputes_submitted">Dispute submitted for %1$s. We\'ll review it and notify you of the outcome.</string>
+    <string name="disputes_dismiss">Dismiss</string>
+</resources>

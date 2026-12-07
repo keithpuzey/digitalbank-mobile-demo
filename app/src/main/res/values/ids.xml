@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Former bottom-navigation item ids; MainActivity.handleMenuItem still accepts them (mapped to the new tabs). -->
+    <item name="action_check_accounts" type="id" />
+    <item name="action_dashboard" type="id" />
+    <item name="action_transfer" type="id" />
+    <item name="action_atm_search" type="id" />
+    <item name="action_logout" type="id" />
+    <!-- Ids assigned at runtime to views inside shared components -->
+    <item name="home_see_all_activity" type="id" />
+</resources>

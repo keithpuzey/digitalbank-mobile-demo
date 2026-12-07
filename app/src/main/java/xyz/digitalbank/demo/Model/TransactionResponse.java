@@ -1,5 +1,7 @@
 package xyz.digitalbank.demo.Model;
 
+import java.math.BigDecimal;
+
 import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
@@ -13,10 +15,10 @@ public class TransactionResponse {
     private String description;
 
     @SerializedName("amount")
-    private double amount;
+    private BigDecimal amount;
 
     @SerializedName("runningBalance")
-    private double runningBalance;
+    private BigDecimal runningBalance;
 
     @SerializedName("transactionNumber")
     private int transactionNumber;
@@ -97,19 +99,19 @@ public class TransactionResponse {
         this.description = description;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 
-    public double getRunningBalance() {
+    public BigDecimal getRunningBalance() {
         return runningBalance;
     }
 
-    public void setRunningBalance(double runningBalance) {
+    public void setRunningBalance(BigDecimal runningBalance) {
         this.runningBalance = runningBalance;
     }
 

@@ -27,11 +27,12 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.gson.JsonObject;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,14 +40,16 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import xyz.digitalbank.demo.Activity.MainActivity;
-import xyz.digitalbank.demo.Activity.atm_search;
 import xyz.digitalbank.demo.Extras.AppPreference;
+import xyz.digitalbank.demo.ui.common.MoneyFormat;
+import xyz.digitalbank.demo.ui.common.Nav;
 import xyz.digitalbank.demo.Model.AccountInfo;
 import xyz.digitalbank.demo.Model.TransactionResponse;
 import xyz.digitalbank.demo.Model.UserAccountResponse;
 import xyz.digitalbank.demo.Model.UserProfileResponse;
 import xyz.digitalbank.demo.Model.UserResponse;
 import xyz.digitalbank.demo.R;
+import xyz.digitalbank.demo.Services.ApiErrors;
 import xyz.digitalbank.demo.Services.MyInterface;
 import xyz.digitalbank.demo.Services.RetrofitClient;
 
@@ -74,7 +77,6 @@ public class ProfileFragment extends Fragment {
     private TextView progressTextView;
 
     public String Email ;
-    private String authToken;
     public int accountId ;
     private Spinner accountSpinner;
 
@@ -96,7 +98,6 @@ public class ProfileFragment extends Fragment {
         // Perform null check after inflating the view
         if (view != null) {
         appPreference = new AppPreference(requireContext());
-        authToken = MainActivity.appPreference.getauthToken();
         progressTextView = view.findViewById(R.id.progressTextView);
         Toolbar toolbar = view.findViewById(R.id.action_bar);
 
@@ -125,46 +126,7 @@ public class ProfileFragment extends Fragment {
         if (progressTextView != null) {
                progressTextView.setVisibility(View.VISIBLE);
         }
-        BottomNavigationView bottomNavigationView = view.findViewById(R.id.bottomNavigationView);
-
-        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (name != null) {
-                // Get Account Details
-                updateProfileDetails();
-
-                String displayName = MainActivity.appPreference.getDisplayName();
-                String greetingMessage = "Loading ";
-                getAndDisplayAccountTransactions(authToken, accountId);
-                // Assuming you have retrieved the user's name and stored it in a variable named userName
-                // Concatenate "Welcome" with the userName
-                //  String welcomeMessage = "Hi, " + name;
-
-                name.setText(greetingMessage);
-            } else {
-                Log.e("ProfileFragment", "TextView 'name' is null");
-            }
-            if (itemId == R.id.action_check_accounts) {
-                // Switch to the ProfileFragment
-                switchToProfileFragment();
-                return true;
-            } else if (itemId == R.id.action_dashboard) {
-                // Handle the TransferFragment click
-                // Add your logic here
-                return true;
-            } else if (itemId == R.id.action_transfer) {
-                // Handle the TransferFragment click
-                // Add your logic here
-                return true;
-            } else if (itemId == R.id.action_atm_search) {
-                // Start the atm_search activity
-                startActivity(new Intent(getActivity(), atm_search.class));
-                return true;
-            }  else {
-                return false;
-            }
-        });
-
+        // Tab navigation is handled by MainActivity's bottom navigation (see ui.common.Nav).
 
 
             // Check if the view is not null
@@ -190,8 +152,7 @@ public class ProfileFragment extends Fragment {
                 // ... Other code ...
 
                 // Call the method to get and display account transactions for the selected account
-                authToken = MainActivity.appPreference.getauthToken();
-                getAndDisplayAccountTransactions(authToken, accountId);
+                getAndDisplayAccountTransactions(accountId);
             } else {
                 Log.e("ProfileFragment", "tableHeader is null");
             }
@@ -214,7 +175,7 @@ public class ProfileFragment extends Fragment {
 
 
                 // Call the method to get and display account transactions for the selected account
-                getAndDisplayAccountTransactions(authToken , selectedAccountId);
+                getAndDisplayAccountTransactions(selectedAccountId);
                 // Update selected account details
                 updateSelectedAccountDetails(accountInfoList.get(position));
             }
@@ -231,7 +192,7 @@ public class ProfileFragment extends Fragment {
      //   int accountId = 398885 ;
 
 
-        getAndDisplayAccountTransactions( authToken , accountId);
+        getAndDisplayAccountTransactions(accountId);
 
 
         String displayName = MainActivity.appPreference.getDisplayName();
@@ -253,74 +214,31 @@ public class ProfileFragment extends Fragment {
             // Fragment is not attached, handle accordingly
             return;
         }
-        // Get the username and password for the initial authentication API call
-        String username = "admin@demo.io";
-        String adminpassword = "Demo123!";
-
-        // Make the initial authentication API call to get the authToken
-        RetrofitClient.getServiceApi(requireContext()).authenticateUser(username, adminpassword)
-                .enqueue(new Callback<JsonObject>() {
+        // Everything is loaded with the logged-in user's own token (added by the networking layer).
+        RetrofitClient.getServiceApi(requireContext()).getCurrentUser()
+                .enqueue(new Callback<UserResponse>() {
                     @Override
-                    public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-                        if (response.isSuccessful()) {
-                            // Authentication successful, get the authToken
-                            String authToken = "Bearer " +  response.body().get("authToken").getAsString();
-                          //   Log.d("API", "Auth Token is = : " + authToken );
-                            // Save the authToken to your app preferences or wherever you need it
-                            MainActivity.appPreference.setauthToken(authToken);
+                    public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
+                        if (!isAdded()) {
+                            return;
+                        }
+                        UserResponse userResponse = response.body();
+                        if (response.isSuccessful() && userResponse != null) {
+                            loggedinuserId = userResponse.getId();
+                            ((MainActivity) requireActivity()).setLoggedinuserId(loggedinuserId);
+                            appPreference.setLoggedinuserId(loggedinuserId);
 
-
-
-                            // Call findUserId API to get the user ID
-                            String email = ((MainActivity) requireActivity()).getEmail();
-
-
-                            RetrofitClient.getServiceApi(requireContext()).findUserId(authToken, email)
-
-                                    .enqueue(new Callback<UserResponse>() {
-
-
-                                        @Override
-                                        public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
-
-                                     //      Log.d("API", "Email address is = : " + email );
-                                            if (response.isSuccessful()) {
-                                                UserResponse userResponse = response.body();
-
-                                                // Directly assign the id to the int variable
-                                                loggedinuserId = userResponse.getId();
-                                                // Save the authToken to your app preferences or wherever you need it
-
-                                            //    Log.d("API", "Logged in user ID = : " + loggedinuserId );
-
-                                                ((MainActivity) requireActivity()).setLoggedinuserId(loggedinuserId);
-                                                appPreference.setLoggedinuserId(loggedinuserId);
-
-                                                // Call the API to get user profile details using the obtained user ID
-                                                getUserProfile(authToken, loggedinuserId);
-                                            } else {
-                                                // Handle the case where findUserId API failed
-                                                MainActivity.appPreference.showToast("Failed to retrieve user ID");
-                                             //   Log.d("API", "Email address not found  = : " + email );
-                                            }
-                                        }
-
-                                        @Override
-                                        public void onFailure(Call<UserResponse> call, Throwable t) {
-                                            // Handle failure of findUserId API
-                                            MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
-                                        }
-                                    });
-                        } else {
-                            // Handle the case where authentication API failed
-      //                      MainActivity.appPreference.showToast("Authentication failed");
+                            getUserProfile();
+                        } else if (!ApiErrors.isSessionError(response.code())) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Failed to retrieve user details"));
                         }
                     }
 
                     @Override
-                    public void onFailure(Call<JsonObject> call, Throwable t) {
-                        // Handle failure of authentication API
-      //                  MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
+                    public void onFailure(Call<UserResponse> call, Throwable t) {
+                        if (isAdded()) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(t, "Failed to retrieve user details"));
+                        }
                     }
                 });
     }
@@ -346,60 +264,54 @@ public class ProfileFragment extends Fragment {
 
         popupWindow.showAsDropDown(anchorView);
     }
-    private void getUserProfile(String authToken, int loggedinuserId) {
-        // Call the API to get user profile details using the obtained user ID
-
-        RetrofitClient.getServiceApi(requireContext()).getUserProfile(loggedinuserId , authToken )
+    private void getUserProfile() {
+        RetrofitClient.getServiceApi(requireContext()).getMyProfile()
                 .enqueue(new Callback<UserProfileResponse>() {
                     @Override
                     public void onResponse(Call<UserProfileResponse> call, Response<UserProfileResponse> response) {
-                        if (response.isSuccessful()) {
-                            UserProfileResponse userProfileResponse = response.body();
+                        if (!isAdded()) {
+                            return;
+                        }
+                        if (response.isSuccessful() && response.body() != null) {
                             // Update UI to display user profile details
-                            displayUserProfile(userProfileResponse);
-                            // Set the loggedinuserId in MainActivity
-                            ((MainActivity) requireActivity()).setLoggedinuserId(loggedinuserId);
-                            // Call the API to get user accounts using the obtained user ID
-                            getUserAccounts(authToken, loggedinuserId);
-
-                        } else {
-                            // Handle the case where getUserProfile API failed
-         //                   MainActivity.appPreference.showToast("Failed to retrieve user profile");
+                            displayUserProfile(response.body());
+                            getUserAccounts();
+                        } else if (!ApiErrors.isSessionError(response.code())) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Failed to retrieve user profile"));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<UserProfileResponse> call, Throwable t) {
-                        // Handle failure of getUserProfile API
-      //                  MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
+                        if (isAdded()) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(t, "Failed to retrieve user profile"));
+                        }
                     }
                 });
     }
 
 
-    private void getUserAccounts(String authToken, int loggedinuserId) {
-        // Call the API to get user accounts using the obtained user ID
-
-
-        RetrofitClient.getServiceApi(requireContext()).getUserAccounts(loggedinuserId, authToken)
+    private void getUserAccounts() {
+        RetrofitClient.getServiceApi(requireContext()).getMyAccounts()
                 .enqueue(new Callback<List<UserAccountResponse>>() {
                     @Override
                     public void onResponse(Call<List<UserAccountResponse>> call, Response<List<UserAccountResponse>> response) {
-                        if (response.isSuccessful()) {
-                            // Process the list of UserAccountResponse
-                            List<UserAccountResponse> userAccounts = response.body();
+                        if (!isAdded()) {
+                            return;
+                        }
+                        if (response.isSuccessful() && response.body() != null) {
+                            userAccounts = response.body();
                             displayUserAccounts(userAccounts);
-
-                        } else {
-                            // Handle the case where the API call was not successful
-                            // MainActivity.appPreference.showToast("Failed to retrieve user accounts");
+                        } else if (!ApiErrors.isSessionError(response.code())) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Failed to retrieve user accounts"));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<List<UserAccountResponse>> call, Throwable t) {
-                        // Handle failure of getUserAccounts API
-                        MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
+                        if (isAdded()) {
+                            MainActivity.appPreference.showToast(ApiErrors.message(t, "Failed to retrieve user accounts"));
+                        }
                     }
                 });
     }
@@ -417,10 +329,7 @@ public class ProfileFragment extends Fragment {
             // Extract information from UserAccountResponse
             int accountId = account.getId();
             String accountName = account.getName();
-            String currentBalanceStr = String.valueOf(account.getCurrentBalance());
-
-            // Convert currentBalance to double
-            double currentBalance = Double.parseDouble(currentBalanceStr);
+            BigDecimal currentBalance = account.getCurrentBalance();
 
             String accountTypeName = "";
             if (account.getAccountType() != null) {
@@ -463,6 +372,18 @@ public class ProfileFragment extends Fragment {
         // Apply the adapter to the spinner
         accountSpinner.setAdapter(adapter);
 
+        // Preselect the account requested by the caller (e.g. an account card on Home).
+        Bundle args = getArguments();
+        if (args != null && args.containsKey(Nav.ARG_ACCOUNT_ID)) {
+            int requestedId = args.getInt(Nav.ARG_ACCOUNT_ID);
+            for (int i = 0; i < accountInfoList.size(); i++) {
+                if (accountInfoList.get(i).getId() == requestedId) {
+                    accountSpinner.setSelection(i);
+                    break;
+                }
+            }
+        }
+
         // Set a listener to handle item selection
         accountSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -473,10 +394,10 @@ public class ProfileFragment extends Fragment {
 
              //   Log.d("API", "Selected Account ID from Drop Down = : " + selectedAccountId);
                 // Call the method to get and display account transactions for the selected account
-                authToken = MainActivity.appPreference.getauthToken();
+                accountId = selectedAccountId;
                 updateSelectedAccountDetails(accountInfoList.get(position));
 
-                getAndDisplayAccountTransactions( authToken , selectedAccountId);
+                getAndDisplayAccountTransactions(selectedAccountId);
             }
 
             @Override
@@ -507,7 +428,7 @@ public class ProfileFragment extends Fragment {
         // Check if 'balance' TextView is null before setting text
         TextView balanceTextView = getView().findViewById(R.id.balance);
         if (balanceTextView != null) {
-            balanceTextView.setText(" " + accountInfo.getCurrentBalance());
+            balanceTextView.setText(" " + MoneyFormat.format(accountInfo.getCurrentBalance()));
         } else {
             Log.e("ProfileFragment", "TextView 'balance' is null");
         }
@@ -529,17 +450,25 @@ public class ProfileFragment extends Fragment {
             Log.e("ProfileFragment", "TextView 'email' is null in displayUserProfile");
         }
     }
-    private void getAndDisplayAccountTransactions(String authToken, int accountId) {
-        RetrofitClient.getServiceApi(requireContext()).getAccountTransactions(accountId, authToken)
+    private void getAndDisplayAccountTransactions(int accountId) {
+        if (accountId <= 0 || !isAdded()) {
+            // No account selected yet; transactions load once the accounts spinner is populated.
+            return;
+        }
+        // Newest first (server order is preserved).
+        RetrofitClient.getServiceApi(requireContext()).getAccountTransactions(accountId, null, null)
 
                 .enqueue(new Callback<List<TransactionResponse>>() {
 
                     @Override
                     public void onResponse(Call<List<TransactionResponse>> call, Response<List<TransactionResponse>> response) {
+                        if (!isAdded() || getView() == null) {
+                            return;
+                        }
                         if (progressTextView != null) {
                             progressTextView.setVisibility(View.VISIBLE);
                         }
-                        if (response.isSuccessful()) {
+                        if (response.isSuccessful() && response.body() != null) {
                             List<TransactionResponse> accountTransactions = response.body();
                             displayAccountTransactions(accountTransactions);
                         } else {
@@ -576,24 +505,23 @@ public class ProfileFragment extends Fragment {
             // Create TextViews to display the transaction details
             TextView descriptionTextView = new TextView(requireContext());
             descriptionTextView.setText(transaction.getDescription());
-            setTextViewAttributes(descriptionTextView, 6, Gravity.START, 16); // Adjust weight to occupy 40% of the width
+            setTextViewAttributes(descriptionTextView, 2f, Gravity.START, 16); // Same weights as the header row
 
             TextView amountTextView = new TextView(requireContext());
-            String amountValue = String.valueOf(transaction.getAmount());
-            amountTextView.setText(amountValue);
+            amountTextView.setText(MoneyFormat.format(transaction.getAmount()));
             // Set text color to green if the amount is negative
-            if (transaction.getAmount() < 0) {
-                amountTextView.setTextColor(Color.parseColor("#006400"));
+            if (isNegative(transaction.getAmount())) {
+                amountTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.amount_positive));
             }
-            setTextViewAttributes(amountTextView, 2, Gravity.CENTER, 16); // Adjust weight to occupy 30% of the width
+            setTextViewAttributes(amountTextView, 1.2f, Gravity.CENTER, 16);
 
             TextView runningBalanceTextView = new TextView(requireContext());
-            runningBalanceTextView.setText(String.valueOf(transaction.getRunningBalance()));
+            runningBalanceTextView.setText(MoneyFormat.format(transaction.getRunningBalance()));
             // Set text color to green if the running balance is negative
-            if (transaction.getRunningBalance() < 0) {
-                runningBalanceTextView.setTextColor(Color.parseColor("#006400"));
+            if (isNegative(transaction.getRunningBalance())) {
+                runningBalanceTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.amount_positive));
             }
-            setTextViewAttributes(runningBalanceTextView, 2, Gravity.CENTER, 16); // Adjust weight to occupy 30% of the width
+            setTextViewAttributes(runningBalanceTextView, 1.2f, Gravity.CENTER, 16);
 
             // Add TextViews to the TableRow
             row.addView(descriptionTextView);
@@ -618,7 +546,11 @@ public class ProfileFragment extends Fragment {
     }
 
 
-    private void setTextViewAttributes(TextView textView, int weight, int gravity, int padding) {
+    private static boolean isNegative(BigDecimal value) {
+        return value != null && value.signum() < 0;
+    }
+
+    private void setTextViewAttributes(TextView textView, float weight, int gravity, int padding) {
         TableRow.LayoutParams layoutParams = new TableRow.LayoutParams(
                 0,
                 TableRow.LayoutParams.WRAP_CONTENT,

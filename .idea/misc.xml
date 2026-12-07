@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Black">
     <option name="sdkName" value="Python 3.13 (BZMScripts)" />
@@ -55,7 +56,7 @@
   <component name="VisualizationToolProject">
     <option name="state">
       <ProjectState>
-        <option name="scale" value="0.20048339843750002" />
+        <option name="scale" value="0.1809716796875" />
       </ProjectState>
     </option>
   </component>

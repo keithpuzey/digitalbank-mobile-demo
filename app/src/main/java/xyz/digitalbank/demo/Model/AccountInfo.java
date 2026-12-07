@@ -1,16 +1,20 @@
 package xyz.digitalbank.demo.Model;
 
+import java.math.BigDecimal;
+
+import xyz.digitalbank.demo.ui.common.MoneyFormat;
+
 
 
 public class AccountInfo {
     private int id;
     private String accountName;
-    private double currentBalance;
+    private BigDecimal currentBalance;
     private String accountTypeName;
     private int accountNumber;
 
 
-    public AccountInfo(int id, String accountName, double currentBalance, String accountTypeName, int accountNumber) {
+    public AccountInfo(int id, String accountName, BigDecimal currentBalance, String accountTypeName, int accountNumber) {
         this.id = id;
         this.accountName = accountName;
         this.currentBalance = currentBalance;
@@ -30,7 +34,7 @@ public class AccountInfo {
         return accountNumber;
     }
 
-    public double getCurrentBalance() {
+    public BigDecimal getCurrentBalance() {
         return currentBalance;
     }
 
@@ -39,7 +43,7 @@ public class AccountInfo {
     }
 
     public String getDisplayName() {
-        return accountName + " - " + currentBalance;
+        return accountName + " - " + MoneyFormat.format(currentBalance);
     }
     @Override
     public String toString() {

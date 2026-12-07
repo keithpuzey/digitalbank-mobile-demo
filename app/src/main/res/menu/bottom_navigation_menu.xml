@@ -1,35 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom navigation tabs. Item ids are the stable test ids nav_home … nav_atms (see ui/README.md). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/action_check_accounts"
+        android:id="@+id/nav_home"
+        android:contentDescription="@string/nav_home"
         android:icon="@drawable/outline_home_24"
-        android:title="My Accounts"
-        android:contentDescription="My Accounts" />
+        android:title="@string/nav_home" />
 
     <item
-        android:id="@+id/action_dashboard"
-        android:icon="@drawable/outline_bar_chart_20"
-        android:title="Insights"
-        android:contentDescription="Insights" />
-
-
-    <item
-        android:id="@+id/action_transfer"
-        android:icon="@drawable/outline_savings_24"
-        android:title="Deposit's / Loan's"
-        android:contentDescription="Deposit's / Loan's" />
+        android:id="@+id/nav_accounts"
+        android:contentDescription="@string/nav_accounts"
+        android:icon="@drawable/ic_wallet"
+        android:title="@string/nav_accounts" />
 
     <item
-        android:id="@+id/action_atm_search"
-        android:icon="@drawable/outline_travel_explore_24"
-        android:title="ATM's NearMe"
-        android:contentDescription="ATM's Near Me" />
+        android:id="@+id/nav_pay"
+        android:contentDescription="@string/nav_pay"
+        android:icon="@drawable/ic_send"
+        android:title="@string/nav_pay" />
 
     <item
-        android:id="@+id/action_logout"
-        android:title="Logout"
-        android:icon="@drawable/outline_logout_24"
-        android:visible="true" />
+        android:id="@+id/nav_plan"
+        android:contentDescription="@string/nav_plan"
+        android:icon="@drawable/ic_pie_chart"
+        android:title="@string/nav_plan" />
 
+    <item
+        android:id="@+id/nav_atms"
+        android:contentDescription="@string/nav_atms"
+        android:icon="@drawable/ic_local_atm"
+        android:title="@string/nav_atms" />
 
 </menu>

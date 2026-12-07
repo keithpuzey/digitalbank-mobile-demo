@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loan_dashboard_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB">
+    android:background="?android:attr/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="@dimen/screen_padding">
 
         <!-- HEADER -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Loan options"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#1A237E"
             android:layout_marginBottom="6dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Choose how you want to proceed with your loan."
-            android:textColor="#5C6A87"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:layout_marginBottom="20dp" />
 
         <!-- ABOUT CARD -->
@@ -33,10 +34,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_card"
+            android:foreground="@drawable/ripple_row"
             android:padding="20dp"
-            android:layout_marginBottom="16dp"
-            android:elevation="3dp"
+            android:layout_marginBottom="12dp"
             android:clickable="true"
             android:focusable="true">
 
@@ -44,16 +45,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="About your business"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="#1A237E"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="6dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tell us about your business to begin your application."
-                android:textColor="#5C6A87" />
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
         </LinearLayout>
 
@@ -63,9 +63,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_card"
+            android:foreground="@drawable/ripple_row"
             android:padding="20dp"
-            android:elevation="3dp"
             android:clickable="true"
             android:focusable="true">
 
@@ -73,16 +73,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Loan calculator"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="#1A237E"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="6dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Estimate repayments and explore loan options."
-                android:textColor="#5C6A87" />
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
         </LinearLayout>
 

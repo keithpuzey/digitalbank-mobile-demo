@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Budgets & insights (ui.plan.BudgetsFragment). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/budgets_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.plan.BudgetsFragment">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/budgets_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/budgets_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/screen_padding"
+                android:paddingTop="@dimen/space_l"
+                android:paddingEnd="@dimen/screen_padding"
+                android:paddingBottom="@dimen/space_xl">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/budgets_month_layout"
+                    style="@style/Widget.DigitalBank.TextInputLayout.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/budgets_month_label"
+                    app:startIconDrawable="@drawable/plan_ic_calendar">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/budgets_month_selector"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:id="@+id/budgets_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_l"
+                            android:orientation="horizontal">
+
+                            <include
+                                android:id="@+id/budgets_kpi_spent"
+                                layout="@layout/component_stat_tile"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/space_s"
+                                android:layout_weight="1" />
+
+                            <include
+                                android:id="@+id/budgets_kpi_income"
+                                layout="@layout/component_stat_tile"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_s"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_m"
+                            android:orientation="horizontal">
+
+                            <include
+                                android:id="@+id/budgets_kpi_net"
+                                layout="@layout/component_stat_tile"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/space_s"
+                                android:layout_weight="1" />
+
+                            <include
+                                android:id="@+id/budgets_kpi_status"
+                                layout="@layout/component_stat_tile"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_s"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xl"
+                            android:layout_marginBottom="@dimen/space_s"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/budgets_section_title"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:accessibilityHeading="true"
+                                android:text="@string/budgets_section_title"
+                                android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                                android:textColor="?attr/colorOnSurface" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/budgets_add_button"
+                                style="@style/Widget.DigitalBank.Button.Tonal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/budgets_add_button"
+                                app:icon="@drawable/ic_add_circle" />
+                        </LinearLayout>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/budgets_list_card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/budgets_list"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:nestedScrollingEnabled="false" />
+
+                                <include
+                                    android:id="@+id/budgets_list_empty"
+                                    layout="@layout/component_empty_state"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:id="@+id/budgets_category_title"
+                            style="@style/Widget.DigitalBank.SectionTitle"
+                            android:text="@string/budgets_category_title" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/space_l"
+                                android:paddingBottom="@dimen/space_s">
+
+                                <com.github.mikephil.charting.charts.PieChart
+                                    android:id="@+id/budgets_category_chart"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="240dp" />
+
+                                <TextView
+                                    android:id="@+id/budgets_category_empty"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/space_l"
+                                    android:text="@string/budgets_category_empty"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+                                    android:visibility="gone" />
+
+                                <LinearLayout
+                                    android:id="@+id/budgets_category_list"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/space_s"
+                                    android:orientation="vertical" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:id="@+id/budgets_trend_title"
+                            style="@style/Widget.DigitalBank.SectionTitle"
+                            android:text="@string/budgets_trend_title" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/space_m">
+
+                                <com.github.mikephil.charting.charts.BarChart
+                                    android:id="@+id/budgets_trend_chart"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="240dp" />
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:id="@+id/budgets_merchants_title"
+                            style="@style/Widget.DigitalBank.SectionTitle"
+                            android:text="@string/budgets_merchants_title" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:id="@+id/budgets_merchants_list"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+
+                                <TextView
+                                    android:id="@+id/budgets_merchants_empty"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:padding="@dimen/space_l"
+                                    android:text="@string/budgets_merchants_empty"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <include
+                        android:id="@+id/budgets_state"
+                        layout="@layout/component_state" />
+                </FrameLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</FrameLayout>

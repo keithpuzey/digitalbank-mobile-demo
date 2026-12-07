@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Send Money (P2P): "Send" (form → review → success) and "History" sections. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/send_money_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.pay.SendMoneyFragment">
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/send_money_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabGravity="fill"
+        app:tabMode="fixed">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/send_money_tab_send" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/send_money_tab_history" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ===== Send ===== -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/send_money_send_section"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <include
+                    android:id="@+id/send_money_send_state"
+                    layout="@layout/component_state" />
+
+                <LinearLayout
+                    android:id="@+id/send_money_send_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/screen_padding">
+
+                    <!-- Step 1: form -->
+                    <LinearLayout
+                        android:id="@+id/send_money_form"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/send_money_limits"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_l">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal"
+                                android:padding="@dimen/space_l">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/send_money_limit_per_payment"
+                                        android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                    <TextView
+                                        android:id="@+id/send_money_limit_per_payment"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                                        tools:text="$2,500.00" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/send_money_limit_daily"
+                                        android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                    <TextView
+                                        android:id="@+id/send_money_limit_daily"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                                        tools:text="$5,000.00" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/send_money_limit_remaining"
+                                        android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                    <TextView
+                                        android:id="@+id/send_money_limit_remaining"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                                        android:textColor="?attr/colorPrimary"
+                                        tools:text="$4,975.00" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/send_money_from_account_layout"
+                            style="@style/Widget.DigitalBank.TextInputLayout.Dropdown"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/pay_from_account">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/send_money_from_account"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/send_money_recipient_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/send_money_recipient"
+                            app:helperText="@string/send_money_recipient_helper"
+                            app:startIconDrawable="@drawable/ic_person">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/send_money_recipient"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="textEmailAddress"
+                                android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/send_money_amount_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/pay_amount">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/send_money_amount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal"
+                                android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/send_money_memo_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/pay_memo_optional"
+                            app:counterEnabled="true"
+                            app:counterMaxLength="140">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/send_money_memo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="textCapSentences|textMultiLine"
+                                android:maxLength="140"
+                                android:maxLines="3" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/send_money_form_error"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                            android:textColor="?attr/colorError"
+                            android:visibility="gone"
+                            tools:text="Recipient not found"
+                            tools:visibility="visible" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/send_money_review_button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/send_money_review" />
+                    </LinearLayout>
+
+                    <!-- Step 2: review -->
+                    <LinearLayout
+                        android:id="@+id/send_money_review"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <TextView
+                            style="@style/Widget.DigitalBank.SectionTitle"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/send_money_review_title" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_l">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="@dimen/space_l">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/send_money_to"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                <TextView
+                                    android:id="@+id/send_money_review_recipient"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/space_m"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                                    tools:text="Nicole S. (nsmith@demo.io)" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/pay_from_account"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                <TextView
+                                    android:id="@+id/send_money_review_from"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/space_m"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                                    tools:text="Checking •••• 1234" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/pay_amount"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                <TextView
+                                    android:id="@+id/send_money_review_amount"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/space_m"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+                                    tools:text="$25.00" />
+
+                                <TextView
+                                    android:id="@+id/send_money_review_memo_label"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/pay_memo"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                <TextView
+                                    android:id="@+id/send_money_review_memo"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/space_m"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                                    tools:text="Lunch" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/send_money_remaining_after"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+
+                                <TextView
+                                    android:id="@+id/send_money_review_remaining"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                                    tools:text="$4,950.00" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:id="@+id/send_money_review_error"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                            android:textColor="?attr/colorError"
+                            android:visibility="gone"
+                            tools:text="Daily limit exceeded" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/send_money_confirm_button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/send_money_send_now"
+                            app:icon="@drawable/ic_send" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/send_money_edit_button"
+                            style="@style/Widget.DigitalBank.Button.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:text="@string/send_money_edit" />
+                    </LinearLayout>
+
+                    <!-- Step 3: success -->
+                    <LinearLayout
+                        android:id="@+id/send_money_success"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingTop="@dimen/space_xl"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <ImageView
+                            android:id="@+id/send_money_success_icon"
+                            style="@style/Widget.DigitalBank.IconBubble"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:contentDescription="@null"
+                            android:padding="16dp"
+                            android:src="@drawable/ic_check" />
+
+                        <TextView
+                            android:id="@+id/send_money_success_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_l"
+                            android:gravity="center"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                            tools:text="Money sent to Nicole S." />
+
+                        <TextView
+                            android:id="@+id/send_money_success_amount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+                            tools:text="$25.00" />
+
+                        <TextView
+                            android:id="@+id/send_money_success_reference"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+                            android:textIsSelectable="true"
+                            tools:text="Reference P2P-123456" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/send_money_send_another"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xl"
+                            android:text="@string/send_money_send_another" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/send_money_view_history"
+                            style="@style/Widget.DigitalBank.Button.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:text="@string/send_money_view_history" />
+                    </LinearLayout>
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/send_money_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:contentDescription="@string/state_loading"
+                        android:indeterminate="true"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </FrameLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ===== History ===== -->
+        <FrameLayout
+            android:id="@+id/send_money_history_section"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/send_money_history_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/send_money_history_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingBottom="@dimen/space_l" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <include
+                android:id="@+id/send_money_history_state"
+                layout="@layout/component_state" />
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#FFFFFF" />
-    <stroke
-        android:width="1dp"
-        android:color="#D0D7E2" />
-    <corners android:radius="24dp" />
+    <solid android:color="@color/db_surface" />
+    <stroke android:width="1dp" android:color="@color/db_outline_strong" />
+    <corners android:radius="@dimen/radius_button" />
 </shape>

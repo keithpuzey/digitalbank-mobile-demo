@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loading / empty / error overlay. Include it next to the content and drive it with ui.common.StateView. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/state_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    tools:ignore="MergeRootFrame">
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/state_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="48dp"
+        android:layout_marginBottom="48dp"
+        android:contentDescription="@string/state_loading"
+        android:indeterminate="true"
+        app:indicatorColor="?attr/colorPrimary" />
+
+    <include
+        android:id="@+id/state_message"
+        layout="@layout/component_empty_state"
+        android:visibility="gone" />
+</FrameLayout>

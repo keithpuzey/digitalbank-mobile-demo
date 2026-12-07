@@ -1,104 +1,119 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/constants_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <!-- Unused legacy container (kept for its id) -->
         <FrameLayout
             android:id="@+id/fragment_container"
-            android:layout_width="379dp"
-            android:layout_height="433dp">
-
-        </FrameLayout>
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
         <TextView
+            android:id="@+id/constants_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:text="@string/settings_server_urls"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="24sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_l">
+
+                <TextView
                     android:id="@+id/textViewConstant1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="32dp"
+                    style="@style/Widget.DigitalBank.FieldLabel"
                     android:text="Digital Bank URL:" />
 
                 <EditText
                     android:id="@+id/editTextBaseUrl"
-                    android:layout_width="wrap_content"
+                    style="@style/Widget.DigitalBank.EditText"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/textViewConstant1"
-                    android:layout_marginTop="16dp"
-                    android:text="BASE_URL: YourBaseURLHere"
-                    android:contentDescription="Enter Digital Bank URL" />
-
-
+                    android:contentDescription="Enter Digital Bank URL"
+                    android:inputType="textUri"
+                    android:text="BASE_URL: YourBaseURLHere" />
 
                 <TextView
                     android:id="@+id/textViewConstant2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/editTextBaseUrl"
-                    android:layout_marginTop="16dp"
+                    style="@style/Widget.DigitalBank.FieldLabel"
+                    android:layout_marginTop="@dimen/space_l"
                     android:text="Mock URL:" />
 
                 <EditText
                     android:id="@+id/editTextMockUrl"
-                    android:layout_width="wrap_content"
+                    style="@style/Widget.DigitalBank.EditText"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/textViewConstant2"
-                    android:layout_marginTop="16dp"
-                    android:text="MOCK_URL: YourMockURLHere"
-                    android:contentDescription="Enter URL for ATM Mock Service " />
-
-                <Button
-                    android:id="@+id/cancelBtn"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/resetBtn"
-                    android:layout_marginTop="16dp"
-                    android:text="Cancel"
-                    android:textAllCaps="false"
-                    android:textColor="#fff"
-                    android:textSize="16sp"
-                    android:contentDescription="Cancel" />
+                    android:contentDescription="Enter URL for ATM Mock Service "
+                    android:inputType="textUri"
+                    android:text="MOCK_URL: YourMockURLHere" />
 
                 <Button
                     android:id="@+id/saveBtn"
-                    android:layout_width="wrap_content"
+                    style="@style/Widget.DigitalBank.Button.Primary"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/editTextMockUrl"
-                    android:layout_marginTop="16dp"
-                    android:text="Save Changes"
-                    android:textAllCaps="false"
-                    android:textColor="#fff"
-                    android:textSize="16sp"
-                    android:contentDescription="Save" />
+                    android:layout_marginTop="@dimen/space_l"
+                    android:contentDescription="Save"
+                    android:text="Save Changes" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <EditText
+        <TextView
             android:id="@+id/ConfigDescription"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/saveBtn"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_l"
+            android:contentDescription="Note:  The configuration screen can be used to use a custom Digital Bank host and or Mock service. These settings do not normally need to be changed."
             android:text=" The configuration screen is only required when using a custom Digital Bank host / Mock service. These settings do not normally need to be changed."
-            android:contentDescription="Note:  The configuration screen can be used to use a custom Digital Bank host and or Mock service. These settings do not normally need to be changed." />
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
 
         <Button
             android:id="@+id/restartBtn"
-            android:layout_width="wrap_content"
+            style="@style/Widget.DigitalBank.Button.Tonal"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/ConfigDescription"
-            android:layout_marginTop="16dp"
-            android:text="Apply Change"
-            android:textAllCaps="false"
-            android:textColor="#fff"
-            android:textSize="16sp"
-            android:contentDescription="Restart" />
+            android:layout_marginTop="@dimen/space_l"
+            android:contentDescription="Restart"
+            android:text="Apply Change" />
 
         <Button
             android:id="@+id/resetBtn"
-            android:layout_width="wrap_content"
+            style="@style/Widget.DigitalBank.Button.Secondary"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/restartBtn"
-            android:layout_marginTop="16dp"
-            android:text="Reset To Default"
-            android:textAllCaps="false"
-            android:textColor="#fff"
-            android:textSize="16sp"
-            android:contentDescription="Reset" />
-</RelativeLayout>
+            android:layout_marginTop="@dimen/space_m"
+            android:contentDescription="Reset"
+            android:text="Reset To Default" />
+
+        <Button
+            android:id="@+id/cancelBtn"
+            style="@style/Widget.DigitalBank.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:contentDescription="Cancel"
+            android:text="Cancel" />
+    </LinearLayout>
+</ScrollView>

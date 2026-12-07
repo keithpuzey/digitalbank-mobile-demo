@@ -1,7 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#181d2f</color>
-    <color name="colorPrimaryDark">#00574B</color>
-    <color name="colorAccent">#181d2f</color>
+    <!-- Legacy names kept for existing layouts/code; now mapped to the refreshed brand palette. -->
+    <color name="colorPrimary">#1463FF</color>
+    <color name="colorPrimaryDark">#0B1F3A</color>
+    <color name="colorAccent">#12B5A6</color>
     <color name="light_gray">#262C43</color>
+
+    <!-- Brand tokens (match the web app) -->
+    <color name="brand_primary">#1463FF</color>
+    <color name="brand_primary_dark">#0F4FD1</color>
+    <color name="brand_navy">#0B1F3A</color>
+    <color name="brand_navy_2">#132B4F</color>
+    <color name="brand_teal">#12B5A6</color>
+    <color name="brand_success">#16A34A</color>
+    <color name="brand_warning">#D97706</color>
+    <color name="brand_danger">#DC2626</color>
+    <color name="brand_background">#F4F6FB</color>
+    <color name="brand_text">#0F172A</color>
+    <color name="brand_muted">#64748B</color>
+    <color name="brand_border">#E5E9F2</color>
+    <color name="white">#FFFFFF</color>
+    <color name="hero_text">#FFFFFF</color>
+    <color name="hero_text_muted">#B8C4D9</color>
+
+    <!-- Theme-dependent (overridden in values-night) -->
+    <color name="db_background">#F4F6FB</color>
+    <color name="db_surface">#FFFFFF</color>
+    <color name="db_surface_variant">#EEF2F9</color>
+    <color name="db_on_surface">#0F172A</color>
+    <color name="db_on_surface_variant">#64748B</color>
+    <color name="db_outline">#E5E9F2</color>
+    <color name="db_outline_strong">#CBD3E1</color>
+    <color name="db_primary">#1463FF</color>
+    <color name="db_on_primary">#FFFFFF</color>
+    <color name="db_primary_container">#E3ECFF</color>
+    <color name="db_on_primary_container">#0A3A99</color>
+    <color name="db_secondary">#12B5A6</color>
+    <color name="db_on_secondary">#FFFFFF</color>
+    <color name="db_secondary_container">#D9F5F2</color>
+    <color name="db_on_secondary_container">#075E56</color>
+    <color name="db_error">#DC2626</color>
+    <color name="db_on_error">#FFFFFF</color>
+    <color name="db_error_container">#FDE2E2</color>
+    <color name="db_on_error_container">#7F1414</color>
+    <color name="db_unread_highlight">#EEF4FF</color>
+
+    <!-- Tone pills / bubbles: background + foreground -->
+    <color name="tone_success_bg">#DCFCE7</color>
+    <color name="tone_success_fg">#15803D</color>
+    <color name="tone_warning_bg">#FEF3C7</color>
+    <color name="tone_warning_fg">#B45309</color>
+    <color name="tone_danger_bg">#FEE2E2</color>
+    <color name="tone_danger_fg">#B91C1C</color>
+    <color name="tone_info_bg">#D9F5F2</color>
+    <color name="tone_info_fg">#0F766E</color>
+    <color name="tone_primary_bg">#E3ECFF</color>
+    <color name="tone_primary_fg">#1463FF</color>
+    <color name="tone_neutral_bg">#EEF2F9</color>
+    <color name="tone_neutral_fg">#475569</color>
+    <color name="amount_positive">#16A34A</color>
+    <color name="amount_negative">#0F172A</color>
 </resources>

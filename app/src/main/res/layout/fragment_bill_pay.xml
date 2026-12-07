@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bill Pay: summary tiles + "Pay a bill" / "Scheduled" / "History" / "Payees" sections. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bill_pay_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.pay.BillPayFragment">
+
+    <HorizontalScrollView
+        android:id="@+id/bill_pay_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="@dimen/space_m"
+            android:paddingEnd="@dimen/space_s"
+            android:paddingBottom="@dimen/space_s">
+
+            <include
+                android:id="@+id/bill_pay_summary_scheduled"
+                layout="@layout/component_stat_tile"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/space_s" />
+
+            <include
+                android:id="@+id/bill_pay_summary_due"
+                layout="@layout/component_stat_tile"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/space_s" />
+
+            <include
+                android:id="@+id/bill_pay_summary_paid"
+                layout="@layout/component_stat_tile"
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/space_s" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/bill_pay_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabMode="auto">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bill_pay_tab_pay" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bill_pay_tab_scheduled" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bill_pay_tab_history" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bill_pay_tab_payees" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ===== Pay a bill ===== -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/bill_pay_pay_section"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <include
+                    android:id="@+id/bill_pay_form_state"
+                    layout="@layout/component_state" />
+
+                <LinearLayout
+                    android:id="@+id/bill_pay_form_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/screen_padding">
+
+                    <LinearLayout
+                        android:id="@+id/bill_pay_form"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/bill_pay_payee_layout"
+                            style="@style/Widget.DigitalBank.TextInputLayout.Dropdown"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/bill_pay_payee">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/bill_pay_payee"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/bill_pay_from_account_layout"
+                            style="@style/Widget.DigitalBank.TextInputLayout.Dropdown"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/pay_from_account">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/bill_pay_from_account"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/bill_pay_amount_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/pay_amount">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/bill_pay_amount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="numberDecimal"
+                                android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/bill_pay_date_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/bill_pay_date"
+                            app:endIconContentDescription="@string/bill_pay_choose_date"
+                            app:endIconDrawable="@drawable/pay_ic_event"
+                            app:endIconMode="custom">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/bill_pay_date"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:cursorVisible="false"
+                                android:focusable="false"
+                                android:importantForAutofill="no"
+                                android:inputType="none"
+                                android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/bill_pay_frequency_layout"
+                            style="@style/Widget.DigitalBank.TextInputLayout.Dropdown"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/bill_pay_frequency">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/bill_pay_frequency"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/bill_pay_memo_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:hint="@string/pay_memo_optional"
+                            app:counterEnabled="true"
+                            app:counterMaxLength="140">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/bill_pay_memo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:importantForAutofill="no"
+                                android:inputType="textCapSentences"
+                                android:maxLength="140"
+                                android:maxLines="2" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/bill_pay_form_error"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/space_m"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                            android:textColor="?attr/colorError"
+                            android:visibility="gone"
+                            tools:text="Insufficient funds"
+                            tools:visibility="visible" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/bill_pay_submit"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bill_pay_pay_now" />
+
+                        <com.google.android.material.progressindicator.LinearProgressIndicator
+                            android:id="@+id/bill_pay_progress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_m"
+                            android:contentDescription="@string/state_loading"
+                            android:indeterminate="true"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <!-- Result of POST billpay/payments -->
+                    <LinearLayout
+                        android:id="@+id/bill_pay_result"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingTop="@dimen/space_xl"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <ImageView
+                            android:id="@+id/bill_pay_result_icon"
+                            style="@style/Widget.DigitalBank.IconBubble"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:contentDescription="@null"
+                            android:padding="16dp"
+                            android:src="@drawable/ic_check" />
+
+                        <TextView
+                            android:id="@+id/bill_pay_result_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_l"
+                            android:gravity="center"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                            tools:text="Payment sent to Xfinity Internet" />
+
+                        <TextView
+                            android:id="@+id/bill_pay_result_amount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Display"
+                            tools:text="$79.99" />
+
+                        <TextView
+                            android:id="@+id/bill_pay_result_status"
+                            style="@style/Widget.DigitalBank.Pill"
+                            android:layout_marginTop="@dimen/space_s"
+                            tools:text="COMPLETED" />
+
+                        <TextView
+                            android:id="@+id/bill_pay_result_message"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:gravity="center"
+                            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            tools:text="Next payment Jan 7, 2027" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/bill_pay_result_new_payment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xl"
+                            android:text="@string/bill_pay_new_payment" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/bill_pay_result_view_scheduled"
+                            style="@style/Widget.DigitalBank.Button.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:text="@string/bill_pay_view_scheduled" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ===== Scheduled ===== -->
+        <FrameLayout
+            android:id="@+id/bill_pay_scheduled_section"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/bill_pay_scheduled_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/bill_pay_scheduled_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingBottom="@dimen/space_l" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <include
+                android:id="@+id/bill_pay_scheduled_state"
+                layout="@layout/component_state" />
+        </FrameLayout>
+
+        <!-- ===== History ===== -->
+        <FrameLayout
+            android:id="@+id/bill_pay_history_section"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/bill_pay_history_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/bill_pay_history_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingBottom="@dimen/space_l" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <include
+                android:id="@+id/bill_pay_history_state"
+                layout="@layout/component_state" />
+        </FrameLayout>
+
+        <!-- ===== Payees ===== -->
+        <LinearLayout
+            android:id="@+id/bill_pay_payees_section"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bill_pay_add_payee_button"
+                style="@style/Widget.DigitalBank.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/screen_padding"
+                android:layout_marginTop="@dimen/space_m"
+                android:layout_marginEnd="@dimen/screen_padding"
+                android:layout_marginBottom="@dimen/space_xs"
+                android:text="@string/bill_pay_add_payee"
+                app:icon="@drawable/ic_add_circle" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                    android:id="@+id/bill_pay_payees_refresh"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/bill_pay_payees_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipToPadding="false"
+                        android:paddingBottom="@dimen/space_l" />
+                </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+                <include
+                    android:id="@+id/bill_pay_payees_state"
+                    layout="@layout/component_state" />
+            </FrameLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

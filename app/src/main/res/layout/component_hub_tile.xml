@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large hub tile (Pay / Plan). Give the <include> a stable id (pay_tile_*); bind with ComponentHubTileBinding.bind(...). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hub_tile"
+    style="@style/Widget.DigitalBank.Card.Tile"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="140dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/tile_icon"
+        android:contentDescription="@null"
+            style="@style/Widget.DigitalBank.IconBubble"
+            android:layout_width="@dimen/icon_bubble_large"
+            android:layout_height="@dimen/icon_bubble_large"
+            android:padding="12dp"
+            android:src="@drawable/ic_send" />
+
+        <TextView
+            android:id="@+id/tile_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:id="@+id/tile_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

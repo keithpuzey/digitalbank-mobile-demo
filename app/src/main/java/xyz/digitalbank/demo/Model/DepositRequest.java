@@ -1,19 +1,21 @@
 
 package xyz.digitalbank.demo.Model;
 
+import java.math.BigDecimal;
+
 import com.google.gson.annotations.SerializedName;
 
 public class DepositRequest {
-    private double amount;
+    private BigDecimal amount;
     private int toAccountId;
     private String description;
     private String transactionTypeCode;
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 

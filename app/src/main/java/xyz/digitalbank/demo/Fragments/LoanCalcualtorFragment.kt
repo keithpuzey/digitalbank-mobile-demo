@@ -1,6 +1,5 @@
 package xyz.digitalbank.demo.Fragments
 
-import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -92,14 +91,14 @@ class LoanCalculatorFragment : Fragment() {
             affordMeter.progress = (ratio * 100).toInt().coerceAtMost(100)
 
             if (headroom >= 0) {
-                affordabilityCard.setBackgroundColor(Color.parseColor("#E8F5E9"))
+                affordabilityCard.setBackgroundColor(color(R.color.tone_success_bg))
                 affordabilityState.text = "Within affordable range"
-                affordabilityState.setTextColor(Color.parseColor("#2E7D32"))
+                affordabilityState.setTextColor(color(R.color.tone_success_fg))
                 headroomText.text = "Affordable headroom: ${fmt(headroom)} / mo"
             } else {
-                affordabilityCard.setBackgroundColor(Color.parseColor("#FDECEA"))
+                affordabilityCard.setBackgroundColor(color(R.color.tone_danger_bg))
                 affordabilityState.text = "Outside affordable range"
-                affordabilityState.setTextColor(Color.parseColor("#C62828"))
+                affordabilityState.setTextColor(color(R.color.tone_danger_fg))
                 headroomText.text = "Over by ${fmt(abs(headroom))} / mo"
             }
         }
@@ -109,7 +108,7 @@ class LoanCalculatorFragment : Fragment() {
 
             termButtons.forEach { button ->
                 button.background = ContextCompat.getDrawable(requireContext(), R.drawable.term_default)
-                button.setTextColor(Color.BLACK)
+                button.setTextColor(color(R.color.db_on_surface))
             }
 
             val selectedButton = when (term) {
@@ -121,7 +120,7 @@ class LoanCalculatorFragment : Fragment() {
             }
 
             selectedButton.background = ContextCompat.getDrawable(requireContext(), R.drawable.term_selected)
-            selectedButton.setTextColor(Color.parseColor("#1E4DB7"))
+            selectedButton.setTextColor(color(R.color.db_on_primary_container))
 
             calculate()
         }
@@ -206,4 +205,6 @@ class LoanCalculatorFragment : Fragment() {
         nf.minimumFractionDigits = 0
         return nf.format(value)
     }
+
+    private fun color(res: Int): Int = ContextCompat.getColor(requireContext(), res)
 }

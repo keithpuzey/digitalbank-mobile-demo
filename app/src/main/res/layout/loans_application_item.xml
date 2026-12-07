@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loan application row (LoanApplicationsAdapter). Tap opens LoanApplicationDetailFragment. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/loans_application_item"
+    style="@style/Widget.DigitalBank.Card.Tile"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_m">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_l">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/loans_application_item_product"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Title"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Personal Loan" />
+
+            <TextView
+                android:id="@+id/loans_application_item_status"
+                style="@style/Widget.DigitalBank.Pill.Success"
+                tools:text="Funded" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/loans_application_item_amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+            tools:text="$10,000.00 · 36 months" />
+
+        <TextView
+            android:id="@+id/loans_application_item_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+            tools:text="Applied Dec 7, 2026" />
+
+        <TextView
+            android:id="@+id/loans_application_item_dti"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+            tools:text="Debt-to-income 18.2%" />
+
+        <TextView
+            android:id="@+id/loans_application_item_reason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            tools:text="Approved automatically." />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

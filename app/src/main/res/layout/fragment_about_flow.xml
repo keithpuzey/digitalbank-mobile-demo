@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB"
+    android:background="?android:attr/colorBackground"
+    android:paddingTop="@dimen/space_s"
     android:fillViewport="true">
 
     <LinearLayout
@@ -31,7 +33,7 @@
                 android:layout_width="140dp"
                 android:layout_height="140dp"
                 android:layout_gravity="center_horizontal"
-                android:background="#DCE6F6"
+                android:background="@color/tone_primary_bg"
                 android:gravity="center"
                 android:layout_marginBottom="24dp">
 
@@ -40,7 +42,7 @@
                     android:layout_height="wrap_content"
                     android:text="⌂"
                     android:textSize="54sp"
-                    android:textColor="#2E5FC8" />
+                    android:textColor="?attr/colorPrimary" />
             </LinearLayout>
 
             <TextView
@@ -49,7 +51,7 @@
                 android:text="Tell us about your business"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:gravity="center"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="12dp" />
@@ -59,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:text="We ask these questions to understand how you'll use your account."
                 android:textSize="16sp"
-                android:textColor="#4E5F81"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:gravity="center"
                 android:layout_marginBottom="28dp" />
 
@@ -67,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="•  Your bank connected"
-                android:textColor="#24314F"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="18sp"
                 android:layout_marginBottom="12dp" />
 
@@ -75,7 +77,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="•  Business Activity   (Up next)"
-                android:textColor="#24314F"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="18sp"
                 android:layout_marginBottom="12dp" />
 
@@ -83,7 +85,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="•  Confirm your plan"
-                android:textColor="#24314F"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="18sp" />
         </LinearLayout>
 
@@ -101,7 +103,7 @@
                 android:text="Company Website"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="12dp" />
 
@@ -109,7 +111,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="This could be your business page on a website like Facebook, Instagram, eBay, or LinkedIn."
-                android:textColor="#4E5F81"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="16sp"
                 android:layout_marginBottom="24dp" />
 
@@ -118,7 +120,7 @@
                 android:layout_height="wrap_content"
                 android:text="Website URL"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp" />
 
@@ -126,10 +128,8 @@
                 android:id="@+id/websiteInput"
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
-                android:background="@drawable/input_background"
-                android:padding="16dp"
-                android:text="https://www.examplebusiness.co.uk"
-                android:textColor="#24314F" />
+                style="@style/Widget.DigitalBank.EditText"
+                android:text="https://www.examplebusiness.co.uk" />
         </LinearLayout>
 
         <!-- STEP 3 -->
@@ -144,7 +144,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="AI suggested"
-                android:textColor="#2E5FC8"
+                android:textColor="?attr/colorPrimary"
                 android:textStyle="bold"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp" />
@@ -155,14 +155,14 @@
                 android:text="Business Activity"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="12dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="What is your expected annual turnover for the next 12 months?"
-                android:textColor="#4E5F81"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="16sp"
                 android:layout_marginBottom="20dp" />
 
@@ -178,7 +178,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="£0 – £250K"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -194,7 +194,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="£250K – £1M"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -210,7 +210,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="£1M – £5M"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -225,7 +225,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="£5M+"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
         </LinearLayout>
@@ -242,7 +242,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="AI suggested"
-                android:textColor="#2E5FC8"
+                android:textColor="?attr/colorPrimary"
                 android:textStyle="bold"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp" />
@@ -253,14 +253,14 @@
                 android:text="Number of Employees"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="12dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="How many people does your business employ?"
-                android:textColor="#4E5F81"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="16sp"
                 android:layout_marginBottom="20dp" />
 
@@ -276,7 +276,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 – 5"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -292,7 +292,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="5 – 10"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -308,7 +308,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="10 – 50"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -323,7 +323,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="50+"
-                    android:textColor="#24314F"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="18sp" />
             </LinearLayout>
         </LinearLayout>
@@ -341,7 +341,7 @@
                 android:layout_height="wrap_content"
                 android:text="Profiled"
                 android:layout_marginTop="16dp"
-                android:textColor="#2E5FC8"
+                android:textColor="?attr/colorPrimary"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
@@ -351,14 +351,14 @@
                 android:text="International Payments"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="12dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Does your business send or receive payments from outside the UK?"
-                android:textColor="#4E5F81"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="16sp"
                 android:layout_marginBottom="20dp" />
 
@@ -374,7 +374,11 @@
                     android:layout_height="56dp"
                     android:layout_marginEnd="8dp"
                     android:text="Yes"
-                    android:background="@drawable/toggle_selected" />
+                    android:background="@drawable/toggle_selected"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:textAllCaps="false"
+                    app:backgroundTint="@null" />
 
                 <Button
                     android:id="@+id/btnNoIntl"
@@ -382,7 +386,11 @@
                     android:layout_weight="1"
                     android:layout_height="56dp"
                     android:text="No"
-                    android:background="@drawable/toggle_default" />
+                    android:background="@drawable/toggle_default"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:textAllCaps="false"
+                    app:backgroundTint="@null" />
             </LinearLayout>
         </LinearLayout>
 
@@ -398,7 +406,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="AI suggested"
-                android:textColor="#2E5FC8"
+                android:textColor="?attr/colorPrimary"
                 android:layout_marginTop="16dp"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
@@ -409,14 +417,14 @@
                 android:text="Revenue Sources"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="#15215B"
+                android:textColor="?attr/colorOnSurface"
                 android:layout_marginBottom="12dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Where does your business' money come from? Select all that apply."
-                android:textColor="#4E5F81"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="16sp"
                 android:layout_marginBottom="16dp" />
 
@@ -425,67 +433,65 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Selling goods"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revServices"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Providing services"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revInvoices"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Invoices"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revMarketplace"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Online marketplace"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revSubs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Subscriptions"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revGrants"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Grants"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revInvestments"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Investments"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
 
             <CheckBox
                 android:id="@+id/revOther"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Other"
-                android:buttonTint="#1260D6" />
+                android:buttonTint="?attr/colorPrimary" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btnContinueAbout"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
+            style="@style/Widget.DigitalBank.Button.Primary"
             android:text="Continue"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/primary_button"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+            android:layout_marginTop="24dp" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

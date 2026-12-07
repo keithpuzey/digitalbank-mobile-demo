@@ -21,17 +21,27 @@ import androidx.fragment.app.Fragment;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.content.Intent;
+import android.widget.Toast;
 
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import xyz.digitalbank.demo.Services.ServiceApi;
 import xyz.digitalbank.demo.Services.RetrofitClient;
+import xyz.digitalbank.demo.Services.SessionEvents;
 import xyz.digitalbank.demo.Fragments.AtmSearchFragment;
 import xyz.digitalbank.demo.Fragments.TransferFragment;
 import androidx.fragment.app.FragmentManager;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-public class MainActivity extends AppCompatActivity implements MyInterface {
+import xyz.digitalbank.demo.ui.common.Destination;
+import xyz.digitalbank.demo.ui.common.Nav;
+import xyz.digitalbank.demo.ui.common.ShellHost;
+import xyz.digitalbank.demo.ui.common.Tab;
+import xyz.digitalbank.demo.ui.shell.AppShell;
+
+public class MainActivity extends AppCompatActivity implements MyInterface, ShellHost {
 
     private BottomNavigationView bottomNavigationView;
     public static AppPreference appPreference;
@@ -41,6 +51,7 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
     private int loggedinuserId;
 
     private Context context;
+    private AppShell shell;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,48 +65,72 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
         serviceApi = RetrofitClient.getRetrofitInstance(this).create(ServiceApi.class);
 
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
-        setBottomNavGravity();
 
-        // Bottom navigation listener
-        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
-            handleMenuItem(item.getItemId());
-            return true;
+        // Top app bar, bottom navigation (Home / Accounts / Pay / Plan / ATMs), back handling, notification badge.
+        shell = new AppShell(this, () -> {
+            logout();
+            return kotlin.Unit.INSTANCE;
+        });
+        shell.setUp();
+
+        // The networking layer clears the session on HTTP 401; send the user back to the login screen.
+        SessionEvents.sessionExpired().observe(this, event -> {
+            if (event != null && event.markHandled()) {
+                onSessionExpired();
+            }
         });
 
-        // Show initial fragment
+        // Show initial fragment (not on the back stack, so back on the login screen leaves the app)
         if (savedInstanceState == null) {
-            if (appPreference.getLoginStatus()) {
-                switchFragmentWithAnimation(new ProfileFragment());
-            } else {
-                switchFragmentWithAnimation(new LoginFragment());
-            }
+            Nav.open(this, new LoginFragment(), false);
         }
     }
 
-    private void setBottomNavGravity() {
-        ViewGroup.LayoutParams layoutParams = bottomNavigationView.getLayoutParams();
-        if (layoutParams instanceof CoordinatorLayout.LayoutParams) {
-            ((CoordinatorLayout.LayoutParams) layoutParams).gravity = Gravity.BOTTOM;
-        } else if (layoutParams instanceof FrameLayout.LayoutParams) {
-            ((FrameLayout.LayoutParams) layoutParams).gravity = Gravity.BOTTOM;
-        }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        shell.refreshBadge();
     }
 
-    // Shared handler for bottom nav items
+    // Shared handler for navigation item ids (new tab ids, plus the former bottom-nav ids mapped to their new home)
     public void handleMenuItem(int itemId) {
-        if (itemId == R.id.action_check_accounts) {
-            if (!(getCurrentFragment() instanceof ProfileFragment)) {
-                switchFragmentWithAnimation(new ProfileFragment());
-            }
+        Tab tab = Tab.fromMenuId(itemId);
+        if (tab != null) {
+            showTab(tab, null);
+        } else if (itemId == R.id.action_check_accounts) {
+            showTab(Tab.ACCOUNTS, null);
         } else if (itemId == R.id.action_dashboard) {
             switchToDashboardFragment();
         } else if (itemId == R.id.action_transfer) {
             switchToTransferFragment();
         } else if (itemId == R.id.action_atm_search) {
-            switchFragmentWithAnimation(new AtmSearchFragment());
+            showTab(Tab.ATMS, null);
         } else if (itemId == R.id.action_logout) {
             logout();
         }
+    }
+
+    // ---- ShellHost (used by ui.common.Nav) ----
+
+    @Override
+    public void showTab(@NonNull Tab tab, @Nullable Fragment root) {
+        shell.showTab(tab, root);
+    }
+
+    @NonNull
+    @Override
+    public Tab currentTab() {
+        return shell.getCurrentTab();
+    }
+
+    @Override
+    public void refreshNotificationBadge() {
+        shell.refreshBadge();
+    }
+
+    @Override
+    public void setNotificationBadge(int count) {
+        shell.setBadge(count);
     }
 
     private Fragment getCurrentFragment() {
@@ -103,21 +138,16 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
     }
 
     public void switchToTransferFragment() {
-        switchFragmentWithAnimation(new TransferFragment());
+        Nav.go(this, Destination.DEPOSIT_WITHDRAW);
     }
 
     private void switchToDashboardFragment() {
-        switchFragmentWithAnimation(new DashboardFragment());
+        Nav.go(this, Destination.FINANCIAL_DASHBOARD);
     }
 
-    // Fragment transaction with simple slide animation
+    // Opens a sub-screen on the back stack (same as ui.common.Nav.open, used by the legacy fragments)
     public void switchFragmentWithAnimation(Fragment fragment) {
-        getSupportFragmentManager()
-                .beginTransaction()
-                .setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
-                .replace(R.id.fragment_container, fragment)
-                .addToBackStack(null)
-                .commit();
+        Nav.open(this, fragment, true);
     }
 
     @Override
@@ -127,27 +157,37 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
 
     @Override
     public void login(String authToken, String Email) {
-        appPreference.setauthToken(authToken);
+        // The token itself is already persisted in the encrypted SessionStore by LoginFragment.
         email = Email;
 
-        ProfileFragment profileFragment = new ProfileFragment();
-        Bundle bundle = new Bundle();
-        bundle.putString("email", Email);
-        profileFragment.setArguments(bundle);
-
-        switchFragmentWithAnimation(profileFragment);
-        profileFragment.updateProfileDetails();
-
-        bottomNavigationView.setVisibility(View.VISIBLE);
+        // Signed in: Home tab (clears login/registration from the back stack), display currency, badge.
+        shell.onSignedIn();
     }
 
     public void showLoginFragment() {
-        switchFragmentWithAnimation(new LoginFragment());
-        bottomNavigationView.setVisibility(View.GONE);
+        shell.onSignedOut();
+        getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        Nav.open(this, new LoginFragment(), false);
     }
 
     public int getLoggedinuserId() {
-        return loggedinuserId;
+        return loggedinuserId > 0 ? loggedinuserId : appPreference.getLoggedinuserId();
+    }
+
+    private void onSessionExpired() {
+        appPreference.setLoginStatus(false);
+        loggedinuserId = 0;
+        Toast.makeText(this, "Your session has expired. Please log in again.", Toast.LENGTH_LONG).show();
+
+        shell.onSignedOut();
+        if (getSupportFragmentManager().isStateSaved()) {
+            return;
+        }
+        getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, new LoginFragment())
+                .commit();
     }
 
     public void setEmailInProfileFragment(String email) {
@@ -162,15 +202,19 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
     }
 
     public void logout() {
-        new AlertDialog.Builder(this)
-                .setTitle("Confirm Logout")
-                .setMessage("Are you sure you want to logout?")
-                .setPositiveButton("Yes", (dialog, which) -> {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Sign out")
+                .setMessage("Are you sure you want to sign out?")
+                .setPositiveButton("Sign out", (dialog, which) -> {
                     // Perform actual logout
                     appPreference.setLoginStatus(false);
                     appPreference.setDisplayName("Name");
                     appPreference.setDisplayEmail("Email");
                     appPreference.setCreDate("DATE");
+                    appPreference.clearSession();
+                    loggedinuserId = 0;
+
+                    shell.onSignedOut();
 
                     // Clear the back stack
                     getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
@@ -180,10 +224,8 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
                             .beginTransaction()
                             .replace(R.id.fragment_container, new LoginFragment())
                             .commit();
-
-                    bottomNavigationView.setVisibility(View.GONE);
                 })
-                .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
                 .show();
     }
 
@@ -196,22 +238,12 @@ public class MainActivity extends AppCompatActivity implements MyInterface {
         return true;
     }
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
 
-        if (item.getItemId() == R.id.action_loan) {
-
-            Intent intent = new Intent(this, LoanDashboardActivity.class);
-            startActivity(intent);
-
-            return true;
-        }
-
-        return super.onOptionsItemSelected(item);
-    }
 
 
     public ServiceApi getServiceApi() {
+        // Always resolve through RetrofitClient so a changed base URL takes effect.
+        serviceApi = RetrofitClient.getServiceApi(this);
         return serviceApi;
     }
 

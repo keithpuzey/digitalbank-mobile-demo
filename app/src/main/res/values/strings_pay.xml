@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings and view ids of the Pay feature (ui.pay): Send Money, Bill Pay, Transfer between accounts. -->
+<resources>
+    <!-- Stable ids for tabs created at runtime (Appium) -->
+    <item name="send_money_tab_send" type="id" />
+    <item name="send_money_tab_history" type="id" />
+    <item name="bill_pay_tab_pay" type="id" />
+    <item name="bill_pay_tab_scheduled" type="id" />
+    <item name="bill_pay_tab_history" type="id" />
+    <item name="bill_pay_tab_payees" type="id" />
+
+    <!-- Shared -->
+    <string name="pay_from_account">From account</string>
+    <string name="pay_to_account">To account</string>
+    <string name="pay_amount">Amount</string>
+    <string name="pay_memo">Memo</string>
+    <string name="pay_memo_optional">Memo (optional)</string>
+    <string name="pay_status">Status</string>
+    <string name="pay_no_accounts">No eligible accounts</string>
+    <string name="pay_error_required">Required</string>
+    <string name="pay_error_email">Enter a valid email address</string>
+    <string name="pay_error_memo_length">Memo can be at most %1$d characters</string>
+    <string name="pay_error_same_account">Choose a different account</string>
+    <string name="pay_error_reference">Use 4–30 letters, digits or dashes</string>
+    <string name="pay_error_date">Choose a date within the next 365 days</string>
+
+    <!-- Send Money -->
+    <string name="send_money_tab_send">Send</string>
+    <string name="send_money_tab_history">History</string>
+    <string name="send_money_limit_per_payment">Per payment</string>
+    <string name="send_money_limit_daily">Daily limit</string>
+    <string name="send_money_limit_remaining">Left today</string>
+    <string name="send_money_recipient">Recipient email</string>
+    <string name="send_money_recipient_helper">Another Digital Bank customer</string>
+    <string name="send_money_review">Review</string>
+    <string name="send_money_review_title">Review payment</string>
+    <string name="send_money_to">To</string>
+    <string name="send_money_recipient_with_email">%1$s (%2$s)</string>
+    <string name="send_money_remaining_after">Left today after this payment</string>
+    <string name="send_money_send_now">Send now</string>
+    <string name="send_money_retry">Try again</string>
+    <string name="send_money_edit">Edit</string>
+    <string name="send_money_success_title">Money sent to %1$s</string>
+    <string name="send_money_success_reference">Reference %1$s</string>
+    <string name="send_money_send_another">Send another</string>
+    <string name="send_money_view_history">View history</string>
+    <string name="send_money_history_empty_title">No payments yet</string>
+    <string name="send_money_history_empty_text">Money you send or receive shows up here.</string>
+    <string name="send_money_direction_sent">Sent</string>
+    <string name="send_money_direction_received">Received</string>
+    <string name="send_money_unknown_counterparty">Digital Bank customer</string>
+    <string name="send_money_detail_reference">Reference</string>
+    <string name="send_money_detail_date">Date</string>
+
+    <!-- Bill Pay -->
+    <string name="bill_pay_tab_pay">Pay a bill</string>
+    <string name="bill_pay_tab_scheduled">Scheduled</string>
+    <string name="bill_pay_tab_history">History</string>
+    <string name="bill_pay_tab_payees">Payees</string>
+    <string name="bill_pay_summary_scheduled">Scheduled</string>
+    <string name="bill_pay_summary_due">Due next 30 days</string>
+    <string name="bill_pay_summary_paid">Paid this month</string>
+    <string name="bill_pay_summary_none">—</string>
+    <string name="bill_pay_payee">Payee</string>
+    <string name="bill_pay_date">Payment date</string>
+    <string name="bill_pay_date_today">Today, %1$s</string>
+    <string name="bill_pay_choose_date">Choose payment date</string>
+    <string name="bill_pay_frequency">Frequency</string>
+    <string name="bill_pay_frequency_once">One time</string>
+    <string name="bill_pay_frequency_weekly">Weekly</string>
+    <string name="bill_pay_frequency_biweekly">Every 2 weeks</string>
+    <string name="bill_pay_frequency_monthly">Monthly</string>
+    <string name="bill_pay_pay_now">Pay now</string>
+    <string name="bill_pay_schedule">Schedule payment</string>
+    <string name="bill_pay_no_checking">You need a checking account to pay bills</string>
+    <string name="bill_pay_no_payees_title">Add a payee first</string>
+    <string name="bill_pay_no_payees_text">Save the company you want to pay, then come back to pay or schedule a bill.</string>
+    <string name="bill_pay_result_paid">Paid %1$s</string>
+    <string name="bill_pay_result_failed">Payment to %1$s failed</string>
+    <string name="bill_pay_result_scheduled">Payment to %1$s scheduled</string>
+    <string name="bill_pay_new_payment">Pay another bill</string>
+    <string name="bill_pay_view_scheduled">View scheduled payments</string>
+    <string name="bill_pay_next_payment">Next payment %1$s</string>
+    <string name="bill_pay_last_result_on">Last: %1$s (%2$s)</string>
+    <string name="bill_pay_status_active">Active</string>
+    <string name="bill_pay_status_completed">Completed</string>
+    <string name="bill_pay_status_failed">Failed</string>
+    <string name="bill_pay_status_cancelled">Cancelled</string>
+    <string name="bill_pay_status_paid">Paid</string>
+    <string name="bill_pay_cancel_payment">Cancel payment</string>
+    <string name="bill_pay_cancel_payment_to">Cancel payment to %1$s</string>
+    <string name="bill_pay_cancel_title">Cancel this payment?</string>
+    <string name="bill_pay_cancel_message">The scheduled payment of %1$s to %2$s will not be made.</string>
+    <string name="bill_pay_keep">Keep</string>
+    <string name="bill_pay_cancelled">Payment cancelled</string>
+    <string name="bill_pay_scheduled_empty_title">No scheduled payments</string>
+    <string name="bill_pay_scheduled_empty_text">Recurring and future-dated bill payments show up here.</string>
+    <string name="bill_pay_history_empty_title">No bill payments yet</string>
+    <string name="bill_pay_history_empty_text">Paid and failed bill payments show up here.</string>
+    <string name="bill_pay_transaction_number">Transaction %1$s</string>
+    <string name="bill_pay_payees_empty_title">No payees yet</string>
+    <string name="bill_pay_payees_empty_text">Add the companies you pay, like your internet or electricity provider.</string>
+    <string name="bill_pay_add_payee">Add payee</string>
+    <string name="bill_pay_payee_name">Payee name</string>
+    <string name="bill_pay_payee_account_number">Account number at payee</string>
+    <string name="bill_pay_payee_account_number_helper">4–30 letters, digits or dashes</string>
+    <string name="bill_pay_payee_category">Category</string>
+    <string name="bill_pay_save_payee">Save payee</string>
+    <string name="bill_pay_payee_added">%1$s added</string>
+    <string name="bill_pay_payee_account">Account %1$s</string>
+    <string name="bill_pay_delete_payee">Delete payee</string>
+    <string name="bill_pay_delete_payee_named">Delete payee %1$s</string>
+    <string name="bill_pay_delete_payee_title">Delete payee?</string>
+    <string name="bill_pay_delete_payee_message">%1$s will be removed from your payees.</string>
+    <string name="bill_pay_payee_deleted">%1$s deleted</string>
+
+    <!-- Transfer between accounts -->
+    <string name="transfer_intro">Move money between your checking and savings accounts.</string>
+    <string name="transfer_swap">Swap from and to accounts</string>
+    <string name="transfer_submit">Transfer</string>
+    <string name="transfer_need_two_accounts">You need at least two accounts to transfer</string>
+    <string name="transfer_empty_title">No accounts to transfer between</string>
+    <string name="transfer_empty_text">Open a checking or savings account to move money.</string>
+    <string name="transfer_success_title">Transfer complete</string>
+    <string name="transfer_new_balances">New balances</string>
+    <string name="transfer_another">Make another transfer</string>
+    <string name="transfer_view_accounts">View accounts</string>
+</resources>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scheduled bill payment row (GET api/v1/billpay/payments). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bill_pay_scheduled_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingTop="12dp"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingBottom="12dp">
+
+    <ImageView
+        android:id="@+id/bill_pay_scheduled_item_icon"
+        style="@style/Widget.DigitalBank.IconBubble"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_autorenew" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/bill_pay_scheduled_item_payee"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Xfinity Internet" />
+
+            <TextView
+                android:id="@+id/bill_pay_scheduled_item_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textAppearance="@style/TextAppearance.DigitalBank.Amount"
+                tools:text="$79.99" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/bill_pay_scheduled_item_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+            tools:text="Monthly · Checking •••• 1234" />
+
+        <TextView
+            android:id="@+id/bill_pay_scheduled_item_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Next payment Jan 7, 2027" />
+
+        <TextView
+            android:id="@+id/bill_pay_scheduled_item_last_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+            tools:text="Last: Paid Dec 7, 2026" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/bill_pay_scheduled_item_status"
+                style="@style/Widget.DigitalBank.Pill"
+                tools:text="ACTIVE" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bill_pay_scheduled_item_cancel"
+                style="@style/Widget.DigitalBank.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:text="@string/bill_pay_cancel_payment"
+                android:textColor="?attr/colorError"
+                app:icon="@drawable/ic_delete"
+                app:iconTint="?attr/colorError" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

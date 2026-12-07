@@ -20,21 +20,17 @@ import java.util.Calendar;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.google.gson.JsonObject;
+import xyz.digitalbank.demo.Model.AuthRequest;
+import xyz.digitalbank.demo.Model.AuthResponse;
+import xyz.digitalbank.demo.Model.RegisterResponse;
+import xyz.digitalbank.demo.Services.ApiErrors;
 import xyz.digitalbank.demo.Services.RetrofitClient;
-import org.json.JSONException;
-import org.json.JSONObject;
 import xyz.digitalbank.demo.Model.UserRequest;
 import java.util.Locale;
 import android.widget.RadioButton;
-import xyz.digitalbank.demo.Model.UserResponse;
-import com.google.gson.Gson;
 import android.widget.CheckBox;
 import androidx.appcompat.app.AlertDialog;
-import org.json.JSONArray;
-import java.io.IOException;
 import android.content.Context;
-import android.os.Handler;
 
 
 
@@ -50,8 +46,6 @@ public class RegistrationFragment extends Fragment {
     private Spinner titleSpinner;
     private EditText dobInput, ssnInput, addressInput, zipCodeInput , countryInput , localityInput , regionInput , homephoneInput, mobilephoneInput, workphoneInput ;
     private Button regBtn, cancelBtn;
-
-    private static final String ROLE = "USER";
 
     public RegistrationFragment() {
         // Required empty public constructor
@@ -154,8 +148,8 @@ public class RegistrationFragment extends Fragment {
                         @Override
                         public void onDateSet(android.widget.DatePicker view, int year, int month, int dayOfMonth) {
                             // Handle the selected date
-                            // Format the date as DD/MM/YYYY
-                            String formattedDate = String.format(Locale.getDefault(), "%02d/%02d/%04d", dayOfMonth, month + 1, year);
+                            // The API expects MM/dd/yyyy
+                            String formattedDate = String.format(Locale.US, "%02d/%02d/%04d", month + 1, dayOfMonth, year);
                             dobInput.setText(formattedDate);
                         }
                     },
@@ -246,56 +240,6 @@ public class RegistrationFragment extends Fragment {
 
 
     private void registerApiCall(String title, String Fname, String Lname, String gender, String dob, String ssn, String email, String password, String address, String locality, String region, String zipCode, String country, String homephone, String mobilephone, String workphone) {
-        // Get the username and password for the initial authentication API call
-        String username = "admin@demo.io";
-        String adminpassword = "Demo123!";
-
-        // Make the initial authentication API call to get the authToken
-        RetrofitClient.getServiceApi(requireContext()).authenticateUser(username, adminpassword)
-                .enqueue(new Callback<JsonObject>() {
-                    @Override
-                    public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-                        if (response.isSuccessful()) {
-
-                          Log.d("API", "Request successful: " + call.request().url());
-                            Log.d("API", "Response: " + response.body());
-
- //                           // Authentication successful, get the authToken
- //                           String authToken = "Bearer " + response.body().get("authToken").getAsString();
-                            // String authToken = response.body().get("authToken").getAsString();
-
-                            String authToken = "Bearer " +  response.body().get("authToken").getAsString();
-
-                            // Save the authToken to your app preferences or wherever you need it
-                            MainActivity.appPreference.setauthToken(authToken);
-
-                            Log.d("API", "Token: " + authToken);
-
-                            // Make the Registration  API call with the authToken
-
-                            registerUserDetailsApiCall(authToken, title, Fname, Lname, gender, dob, ssn, email, password, address, locality, region, zipCode, country, homephone, mobilephone, workphone );
-
-                        } else {
-                            Log.e("API", "Authentication Request failed: " + call.request().url());
-                            Log.e("API", "Error: " + response.message());
-                            // Authentication failed, handle the error
-                            MainActivity.appPreference.showToast("Authentication failed");
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<JsonObject> call, Throwable t) {
-
-                        Log.e("API", "Request failed: " + call.request().url());
-                        Log.e("API", "Error: " + t.getMessage());
-                        // Handle the failure of the authentication API call
-                        MainActivity.appPreference.showToast("Authentication failed");
-                    }
-                });
-    }
-
-    private void registerUserDetailsApiCall(String authToken, String title, String Fname, String Lname, String gender, String dob, String ssn, String email,
-                                            String password, String address, String locality, String region, String zipCode, String country, String homephone, String mobilephone, String workphone) {
         UserRequest userRequest = new UserRequest();
         userRequest.setTitle(title);
         userRequest.setFirstName(Fname);
@@ -314,49 +258,17 @@ public class RegistrationFragment extends Fragment {
         userRequest.setMobilePhone(mobilephone);
         userRequest.setWorkPhone(workphone);
 
-        Log.e("API", "User Registration Token : " + authToken);
-        Log.e("API", "User Registration JSON Body : " + userRequest.toJsonString());
-
-        // Make the second API call to register the user details
-        RetrofitClient.getServiceApi(requireContext()).registerUser(authToken, "application/json", ROLE, userRequest)
-                .enqueue(new Callback<Void>() {
+        // Public self-registration; no admin account involved.
+        RetrofitClient.getServiceApi(requireContext()).register(userRequest)
+                .enqueue(new Callback<RegisterResponse>() {
                     @Override
-                    public void onResponse(Call<Void> call, Response<Void> response) {
+                    public void onResponse(Call<RegisterResponse> call, Response<RegisterResponse> response) {
+                        if (!isAdded()) {
+                            return;
+                        }
                         if (response.isSuccessful()) {
-                            // API call to find user by email and get user ID
-                            RetrofitClient.getServiceApi(context).findUserId(authToken, email)
-                                    .enqueue(new Callback<UserResponse>() {
-                                        @Override
-                                        public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
-                                            if (response.isSuccessful()) {
-                                                // Log success information
-                                                UserResponse userResponse = response.body();
-                                                if (userResponse != null) {
-                                                    int userId = userResponse.getId();
-                                                    String responseBodyJson = new Gson().toJson(userResponse);
-                                                    Log.d("API", "Response Body: " + responseBodyJson);
-                                                    Log.d("API", "ID Value = : " + userId);
-
-                                                    // Introduce a delay before calling createUserData
-                                                    new Handler().postDelayed(new Runnable() {
-                                                        @Override
-                                                        public void run() {
-                                                            createUserData(authToken, userId);
-                                                        }
-                                                    }, 3000); // 3 seconds delay
-                                                } else {
-                                                    Log.d("API", "Response Body is null");
-                                                }
-                                            } else {
-                                                MainActivity.appPreference.showToast("User not found");
-                                            }
-                                        }
-
-                                        @Override
-                                        public void onFailure(Call<UserResponse> call, Throwable t) {
-                                            MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
-                                        }
-                                    });
+                            // Build the new user's demo data in the background as that user.
+                            loginAndCreateUserData(requireContext().getApplicationContext(), email, password);
 
                             MainActivity.appPreference.showToast("Registration successful");
                             MainActivity.appPreference.setLoginStatus(true);
@@ -367,12 +279,13 @@ public class RegistrationFragment extends Fragment {
                     }
 
                     @Override
-                    public void onFailure(Call<Void> call, Throwable t) {
-                        Log.e("API", "Failure: " + t.getMessage());
-                        MainActivity.appPreference.showToast("Registration failed");
+                    public void onFailure(Call<RegisterResponse> call, Throwable t) {
+                        Log.e("API", "Registration call failed: " + t.getClass().getSimpleName());
+                        MainActivity.appPreference.showToast(ApiErrors.message(t, "Registration failed"));
                     }
                 });
     }
+
     private void showErrorDialog(String errorMessage) {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
         builder.setTitle("Error");
@@ -380,83 +293,58 @@ public class RegistrationFragment extends Fragment {
         builder.setPositiveButton("OK", null);
         builder.create().show();
     }
+
     private void handleRegistrationError(Response<?> response) {
-        try {
-            // Extract the error message from the response body
-            String errorBodyString = response.errorBody().string();
-
-            try {
-                // Try parsing the error body as a JSON array
-                JSONArray jsonArray = new JSONArray(errorBodyString);
-
-                // Extract the first element as the error message
-                String errorMessage = jsonArray.optString(0);
-
-                // Display the error message in an AlertDialog
-                showErrorDialog(errorMessage);
-                return;
-            } catch (JSONException e) {
-                // Ignore and proceed to the next step
-            }
-
-            try {
-                // Try parsing the error body as a JSON object
-                JSONObject jsonObject = new JSONObject(errorBodyString);
-
-                // Check if the JSON object contains a "message" key
-                if (jsonObject.has("message")) {
-                    // Extract the "message" value as the error message
-                    String errorMessage = jsonObject.getString("message");
-
-                    // Display the error message in an AlertDialog
-                    showErrorDialog(errorMessage);
-                } else {
-                    // Display a generic error message if "message" key is not present
-                    MainActivity.appPreference.showToast("Registration failed");
-                }
-            } catch (JSONException e) {
-                // Display a generic error message if parsing as JSON object fails
-                MainActivity.appPreference.showToast("Registration failed");
-            }
-        } catch (IOException e) {
-            Log.e("API", "Error handling registration error: " + e.getMessage());
-            // Display a generic error message if there's an issue reading the error body
-            MainActivity.appPreference.showToast("Registration failed");
+        String fallback = response.code() == 406
+                ? "An account with this email address or SSN already exists."
+                : "Registration failed";
+        String message = ApiErrors.message(response, fallback);
+        if (isAdded()) {
+            showErrorDialog(message);
+        } else {
+            MainActivity.appPreference.showToast(message);
         }
     }
 
+    /**
+     * Logs in as the newly registered user and calls POST api/v1/user/data/create with that user's token.
+     * The token is only held in memory for this call; the stored session is not touched.
+     */
+    private static void loginAndCreateUserData(Context appContext, String email, String password) {
+        RetrofitClient.getServiceApi(appContext).login(new AuthRequest(email, password))
+                .enqueue(new Callback<AuthResponse>() {
+                    @Override
+                    public void onResponse(Call<AuthResponse> call, Response<AuthResponse> response) {
+                        AuthResponse auth = response.body();
+                        if (response.isSuccessful() && auth != null && auth.getAuthToken() != null) {
+                            createUserData(appContext, "Bearer " + auth.getAuthToken());
+                        } else {
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Data creation failed"));
+                        }
+                    }
 
-    private void createUserData(String authToken, int userId) {
-        // API call to create user data using the obtained ID
-        RetrofitClient.getServiceApi(context).createData(userId, authToken )
+                    @Override
+                    public void onFailure(Call<AuthResponse> call, Throwable t) {
+                        MainActivity.appPreference.showToast(ApiErrors.message(t, "Data creation failed"));
+                    }
+                });
+    }
+
+    private static void createUserData(Context appContext, String authorization) {
+        RetrofitClient.getServiceApi(appContext).createMyData(authorization)
                 .enqueue(new Callback<Void>() {
                     @Override
                     public void onResponse(Call<Void> call, Response<Void> response) {
                         if (response.isSuccessful()) {
-
-                       //     Log.d("API", "Data Creation Code: " + response.code());
-                        //    Log.d("API", "Data Creation Code: " + response.code());
-                       //     Log.d("API", "Data Creation Body " + response.body());
-
                             MainActivity.appPreference.showToast("Data creation successful");
-                            // Handle success
                         } else {
-                            // Handle the case where data creation failed
-                      //      Log.d("API", "ID Value = : " + userId );
-                     //      Log.d("API", "Token Value = : " + authToken );
-                      //      Log.e("API", "Request failed: " + call.request().url());
-
-                    //        Log.d("API", "Data Creation Failed Code: " + response.code());
-                     //       Log.d("API", "Data Creation Failed Body " + response.body());
-
-                            MainActivity.appPreference.showToast("Data creation failed");
+                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Data creation failed"));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<Void> call, Throwable t) {
-                        // Handle failure
-                        MainActivity.appPreference.showToast("API call failed: " + t.getMessage());
+                        MainActivity.appPreference.showToast(ApiErrors.message(t, "Data creation failed"));
                     }
                 });
     }

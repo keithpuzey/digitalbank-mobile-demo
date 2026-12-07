@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/notification_action_toggle_read"
+        android:title="@string/notifications_mark_read" />
+    <item
+        android:id="@+id/notification_action_delete"
+        android:title="@string/notifications_delete" />
+</menu>

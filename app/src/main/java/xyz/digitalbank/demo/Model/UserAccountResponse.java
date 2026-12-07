@@ -1,4 +1,6 @@
 package xyz.digitalbank.demo.Model;
+
+import java.math.BigDecimal;
 import com.google.gson.annotations.SerializedName;
 
 public class UserAccountResponse {
@@ -8,13 +10,13 @@ public class UserAccountResponse {
     @SerializedName("accountNumber")
     private int accountNumber;
     @SerializedName("currentBalance")
-    private double currentBalance;
+    private BigDecimal currentBalance;
     @SerializedName("openingBalance")
-    private double openingBalance;
+    private BigDecimal openingBalance;
     @SerializedName("interestRate")
     private double interestRate;
     @SerializedName("paymentAmount")
-    private double paymentAmount;
+    private BigDecimal paymentAmount;
     @SerializedName("paymentTerm")
     private int paymentTerm;
     private AccountType accountType;
@@ -52,19 +54,19 @@ public class UserAccountResponse {
         this.accountNumber = accountNumber;
     }
 
-    public double getCurrentBalance() {
+    public BigDecimal getCurrentBalance() {
         return currentBalance;
     }
 
-    public void setCurrentBalance(double currentBalance) {
+    public void setCurrentBalance(BigDecimal currentBalance) {
         this.currentBalance = currentBalance;
     }
 
-    public double getOpeningBalance() {
+    public BigDecimal getOpeningBalance() {
         return openingBalance;
     }
 
-    public void setOpeningBalance(double openingBalance) {
+    public void setOpeningBalance(BigDecimal openingBalance) {
         this.openingBalance = openingBalance;
     }
 
@@ -76,11 +78,11 @@ public class UserAccountResponse {
         this.interestRate = interestRate;
     }
 
-    public double getPaymentAmount() {
+    public BigDecimal getPaymentAmount() {
         return paymentAmount;
     }
 
-    public void setPaymentAmount(double paymentAmount) {
+    public void setPaymentAmount(BigDecimal paymentAmount) {
         this.paymentAmount = paymentAmount;
     }
 
@@ -150,11 +152,11 @@ public class UserAccountResponse {
         @SerializedName("interestRate")
         private double interestRate;
         @SerializedName("minDeposit")
-        private double minDeposit;
+        private BigDecimal minDeposit;
         @SerializedName("overdraftLimit")
-        private int overdraftLimit;
+        private BigDecimal overdraftLimit;
         @SerializedName("overdraftFee")
-        private int overdraftFee;
+        private BigDecimal overdraftFee;
         public String getName() {
             return name;
         }

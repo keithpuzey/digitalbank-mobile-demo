@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="db_background">#07111F</color>
+    <color name="db_surface">#0E1C31</color>
+    <color name="db_surface_variant">#16263F</color>
+    <color name="db_on_surface">#E7ECF5</color>
+    <color name="db_on_surface_variant">#94A3B8</color>
+    <color name="db_outline">#22344F</color>
+    <color name="db_outline_strong">#33496A</color>
+    <color name="db_primary">#6A9BFF</color>
+    <color name="db_on_primary">#001A4D</color>
+    <color name="db_primary_container">#123A8C</color>
+    <color name="db_on_primary_container">#DCE6FF</color>
+    <color name="db_secondary">#3FD2C3</color>
+    <color name="db_on_secondary">#00332E</color>
+    <color name="db_secondary_container">#0B4A44</color>
+    <color name="db_on_secondary_container">#BFF3EC</color>
+    <color name="db_error">#F87171</color>
+    <color name="db_on_error">#450A0A</color>
+    <color name="db_error_container">#5C1515</color>
+    <color name="db_on_error_container">#FECACA</color>
+    <color name="db_unread_highlight">#132B4F</color>
+
+    <color name="tone_success_bg">#0F3A24</color>
+    <color name="tone_success_fg">#4ADE80</color>
+    <color name="tone_warning_bg">#3D2A07</color>
+    <color name="tone_warning_fg">#FBBF24</color>
+    <color name="tone_danger_bg">#45141A</color>
+    <color name="tone_danger_fg">#F87171</color>
+    <color name="tone_info_bg">#0B3A36</color>
+    <color name="tone_info_fg">#5EEAD4</color>
+    <color name="tone_primary_bg">#13306B</color>
+    <color name="tone_primary_fg">#93B4FF</color>
+    <color name="tone_neutral_bg">#1C2B44</color>
+    <color name="tone_neutral_fg">#CBD5E1</color>
+    <color name="amount_positive">#4ADE80</color>
+    <color name="amount_negative">#E7ECF5</color>
+</resources>
