@@ -1,224 +1,235 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingLeft="@dimen/activity_horizontal_margin"
-    android:paddingRight="@dimen/activity_horizontal_margin"
-
-    android:paddingBottom="@dimen/activity_vertical_margin"
-    android:paddingTop="@dimen/space_s"
-    android:background="?android:attr/colorBackground"
-    tools:context=".Fragments.AtmSearchFragment">
-
-    <!-- Legacy toolbar (kept for its id; the app bar now lives in MainActivity) -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/action_bar"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/atm_intro"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:text="@string/atm_intro"
-        android:textAppearance="@style/TextAppearance.DigitalBank.Body"
-        android:textColor="?attr/colorOnSurfaceVariant" />
-
-
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:background="?android:attr/colorBackground">
 
     <RelativeLayout
-        android:id="@+id/atm_buttons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/atm_intro"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="@dimen/space_m"
-        android:background="@drawable/bg_card"
-        android:paddingBottom="@dimen/space_l">
+        android:paddingLeft="@dimen/activity_horizontal_margin"
+        android:paddingRight="@dimen/activity_horizontal_margin"
 
+        android:paddingBottom="@dimen/activity_vertical_margin"
+        android:paddingTop="@dimen/space_s"
+        android:background="?android:attr/colorBackground"
+        tools:context=".Fragments.AtmSearchFragment">
 
-        <LinearLayout
-            android:id="@+id/atm_location_gps"
+        <!-- Legacy toolbar (kept for its id; the app bar now lives in MainActivity) -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/action_bar"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/atm_intro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="@dimen/space_l"
-            android:gravity="center_vertical">
-
-
-            <CheckBox
-                android:id="@+id/checkbox1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""/>
-
-            <ImageButton
-                android:id="@+id/action_atm_search"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/outline_gps_fixed_24"
-                app:tint="?attr/colorPrimary"
-                android:layout_marginStart="16dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Location by GPS" />
-
-            <TextView
-                android:id="@+id/atmSearchLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ATM Location - GPS"
-                android:textColor="?attr/colorOnSurface"
-                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-                android:layout_marginStart="16dp"
-                android:gravity="center_vertical" />
-        </LinearLayout>
+            android:layout_alignParentTop="true"
+            android:text="@string/atm_intro"
+            android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
 
 
-        <!-- ATM Location - Network -->
-        <LinearLayout
-            android:id="@+id/atm_location_network"
+        <RelativeLayout
+            android:id="@+id/atm_buttons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_below="@id/atm_location_gps"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="@dimen/space_l"
-            android:gravity="center_vertical">
-
-            <CheckBox
-                android:id="@+id/checkbox2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-            <ImageButton
-                android:id="@+id/action_get_ip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/outline_cell_tower_24"
-                app:tint="?attr/colorPrimary"
-                android:layout_marginStart="16dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Location by IP Address" />
-
-
-
-            <TextView
-                android:id="@+id/atmSearchnetwork"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ATM Location - Network"
-                android:textColor="?attr/colorOnSurface"
-                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-                android:layout_marginStart="16dp"
-                android:gravity="center_vertical" />
-            <!-- Line below ATM Location - Network -->
-
-
-        </LinearLayout>
-
-        <!-- Search by Zip Code -->
-        <LinearLayout
-            android:id="@+id/search_by_zip"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_below="@id/atm_location_network"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="@dimen/space_l"
-            android:gravity="center_vertical">
-
-
-            <CheckBox
-                android:id="@+id/checkbox3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""/>
-
-
-            <ImageButton
-                android:id="@+id/action_custom_request"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/outline_search_24"
-                app:tint="?attr/colorPrimary"
-                android:layout_marginStart="16dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Search by Zip code" />
-
-
-            <TextView
-                android:id="@+id/atmSearchzip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Search by Zip Code"
-                android:textColor="?attr/colorOnSurface"
-                android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-                android:layout_marginStart="16dp"
-                android:gravity="center_vertical" />
-
-
-        </LinearLayout>
-
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/getLocationButton"
-            style="@style/Widget.DigitalBank.Button.Primary"
-            android:layout_width="220dp"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/search_by_zip"
-            android:layout_gravity="center"
-            android:layout_marginTop="24dp"
-            android:contentDescription="Get Location"
+            android:layout_below="@id/atm_intro"
             android:layout_centerHorizontal="true"
-            android:text="Get Location"
-            app:icon="@drawable/outline_pin_drop_24"
-            app:iconGravity="textStart" />
+            android:layout_marginTop="@dimen/space_m"
+            android:background="@drawable/bg_card"
+            android:paddingBottom="@dimen/space_l">
+
+
+            <LinearLayout
+                android:id="@+id/atm_location_gps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="@dimen/space_l"
+                android:gravity="center_vertical">
+
+
+                <CheckBox
+                    android:id="@+id/checkbox1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""/>
+
+                <ImageButton
+                    android:id="@+id/action_atm_search"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/outline_gps_fixed_24"
+                    app:tint="?attr/colorPrimary"
+                    android:layout_marginStart="16dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Location by GPS" />
+
+                <TextView
+                    android:id="@+id/atmSearchLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ATM Location - GPS"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:layout_marginStart="16dp"
+                    android:gravity="center_vertical" />
+            </LinearLayout>
+
+
+
+            <!-- ATM Location - Network -->
+            <LinearLayout
+                android:id="@+id/atm_location_network"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_below="@id/atm_location_gps"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="@dimen/space_l"
+                android:gravity="center_vertical">
+
+                <CheckBox
+                    android:id="@+id/checkbox2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <ImageButton
+                    android:id="@+id/action_get_ip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/outline_cell_tower_24"
+                    app:tint="?attr/colorPrimary"
+                    android:layout_marginStart="16dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Location by IP Address" />
+
+
+
+                <TextView
+                    android:id="@+id/atmSearchnetwork"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ATM Location - Network"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:layout_marginStart="16dp"
+                    android:gravity="center_vertical" />
+                <!-- Line below ATM Location - Network -->
+
+
+            </LinearLayout>
+
+            <!-- Search by Zip Code -->
+            <LinearLayout
+                android:id="@+id/search_by_zip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_below="@id/atm_location_network"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="@dimen/space_l"
+                android:gravity="center_vertical">
+
+
+                <CheckBox
+                    android:id="@+id/checkbox3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""/>
+
+
+                <ImageButton
+                    android:id="@+id/action_custom_request"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/outline_search_24"
+                    app:tint="?attr/colorPrimary"
+                    android:layout_marginStart="16dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Search by Zip code" />
+
+
+                <TextView
+                    android:id="@+id/atmSearchzip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Search by Zip Code"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:layout_marginStart="16dp"
+                    android:gravity="center_vertical" />
+
+
+            </LinearLayout>
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/getLocationButton"
+                style="@style/Widget.DigitalBank.Button.Primary"
+                android:layout_width="220dp"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/search_by_zip"
+                android:layout_gravity="center"
+                android:layout_marginTop="24dp"
+                android:contentDescription="Get Location"
+                android:layout_centerHorizontal="true"
+                android:text="Get Location"
+                app:icon="@drawable/outline_pin_drop_24"
+                app:iconGravity="textStart" />
+
+        </RelativeLayout>
+
+
+
+        <!-- Results card and refresh button live in one vertical container so they can never overlap -->
+        <LinearLayout
+            android:id="@+id/atm_results_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/atm_buttons"
+            android:layout_marginTop="@dimen/space_l"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/atm_result_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/responseTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:padding="16dp"
+                    android:visibility="gone"
+                    android:textColor="?attr/colorOnSurface" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/updateLocationButton"
+                style="@style/Widget.DigitalBank.Button.Secondary"
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_l"
+                android:layout_marginBottom="@dimen/space_l"
+                android:text="Refresh Location"
+                app:icon="@drawable/outline_location_searching_24"
+                android:visibility="gone" />
+
+        </LinearLayout>
 
     </RelativeLayout>
 
-
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/atm_result_card"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/atm_buttons"
-        android:layout_marginTop="@dimen/space_l"
-        android:layout_centerHorizontal="true">
-
-        <TextView
-            android:id="@+id/responseTextView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:padding="16dp"
-            android:visibility="gone"
-            android:textColor="?attr/colorOnSurface" />
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <Button
-        android:id="@+id/updateLocationButton"
-
-        android:layout_height="wrap_content"
-        android:layout_below="@id/responseTextView"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="100dp"
-        android:layout_width="180dp"
-        android:text="Refresh Location"
-        android:elevation="10dp"
-        style="@style/Widget.DigitalBank.Button.Secondary"
-        app:icon="@drawable/outline_location_searching_24"
-        android:visibility="gone" />
-
-
-</RelativeLayout>
+</ScrollView>

@@ -16,6 +16,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Log;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -426,22 +427,50 @@ public class TransferFragment extends Fragment {
                 new Callback<Void>() {
                     @Override
                     public void onResponse(Call<Void> call, Response<Void> response) {
+                        Log.d(TAG, "transferFunds response: HTTP " + response.code()
+                                + ", isAdded=" + isAdded());
                         if (response.isSuccessful()) {
+                            showTransactionResult(isCredit, amount, true, null);
+                            // Reset the form and reload balances so the user sees the effect
                             if (isAdded()) {
-                                Toast.makeText(requireContext(), "Update successful", Toast.LENGTH_SHORT).show();
+                                if (amountEditText != null) amountEditText.setText("");
+                                if (descriptionEditText != null) descriptionEditText.setText("");
+                                getUserAccounts();
                             }
                         } else if (!ApiErrors.isSessionError(response.code())) {
-                            MainActivity.appPreference.showToast(ApiErrors.message(response, "Update failed"));
+                            showTransactionResult(isCredit, amount, false,
+                                    ApiErrors.message(response, "Update failed"));
                         }
                     }
 
                     @Override
                     public void onFailure(Call<Void> call, Throwable t) {
-                        MainActivity.appPreference.showToast(ApiErrors.message(t, "Update failed"));
+                        Log.e(TAG, "transferFunds failed", t);
+                        showTransactionResult(isCredit, amount, false, ApiErrors.message(t, "Update failed"));
                     }
                 },
                 context
         );
+    }
+
+    /** Shows an unmissable confirmation (or error) after a deposit / withdrawal. */
+    private void showTransactionResult(boolean isCredit, BigDecimal amount, boolean success, String errorMessage) {
+        if (!isAdded() || getContext() == null) {
+            // Fragment is gone; fall back to a toast so the user still gets feedback.
+            MainActivity.appPreference.showToast(success
+                    ? (isCredit ? "Deposit successful" : "Withdrawal successful")
+                    : errorMessage);
+            return;
+        }
+        String kind = isCredit ? "Deposit" : "Withdrawal";
+        String message = success
+                ? kind + " of " + amount.toPlainString() + " was completed successfully."
+                : errorMessage;
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(success ? kind + " successful" : kind + " failed")
+                .setMessage(message)
+                .setPositiveButton("OK", null)
+                .show();
     }
 
     public void updateUserAccounts(List<UserAccountResponse> accounts) {
