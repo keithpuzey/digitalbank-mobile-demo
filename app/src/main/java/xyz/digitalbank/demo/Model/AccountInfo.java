@@ -42,8 +42,18 @@ public class AccountInfo {
         return id;
     }
 
+    /** Last four digits of the account number (left-padded with zeros if shorter). */
+    public String getLastFourDigits() {
+        String digits = String.valueOf(Math.abs(accountNumber));
+        if (digits.length() >= 4) {
+            return digits.substring(digits.length() - 4);
+        }
+        return String.format(java.util.Locale.ROOT, "%4s", digits).replace(' ', '0');
+    }
+
+    /** Dropdown label: account name, last four digits of the account number, then balance. */
     public String getDisplayName() {
-        return accountName + " - " + MoneyFormat.format(currentBalance);
+        return accountName + " (*** " + getLastFourDigits() + ") - " + MoneyFormat.format(currentBalance);
     }
     @Override
     public String toString() {
