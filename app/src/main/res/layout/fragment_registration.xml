@@ -1,241 +1,447 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Two-step registration, mirroring the web flow:
+     step 1 = personal + sign-in details, step 2 = address, phone numbers and terms. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/registration_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
-    android:padding="10dp">
+    android:clipToPadding="false"
+    android:fillViewport="true">
 
 <LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".Fragments.RegistrationFragment"
-    android:padding="10dp"
-    android:layout_margin="10dp"
-    android:orientation="vertical">
-
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    tools:context=".Fragments.RegistrationFragment">
 
     <TextView
-        android:layout_marginTop="30dp"
-        android:layout_marginBottom="30dp"
+        android:id="@+id/regStepLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:letterSpacing="0.1"
+        android:text="STEP 2 OF 2"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/regTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Create a new account"
+        android:text="Tell us about yourself"
         android:textAppearance="@style/TextAppearance.DigitalBank.Display"
         android:textColor="?attr/colorOnSurface"
-        android:textSize="24sp"
-        android:gravity="center_horizontal"
-        android:contentDescription="Create a new account" />
+        android:textSize="28sp"
+        android:accessibilityHeading="true" />
 
-    <Spinner
-        android:id="@+id/titleSpinner"
-        style="@style/Widget.DigitalBank.EditText"
-        android:popupBackground="@color/db_surface"
+    <TextView
+        android:id="@+id/regSubtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:entries="@array/title_options"
-        android:prompt="@string/select_title"
-        android:layout_marginTop="16dp"
-        android:contentDescription="Select Title"/>
+        android:layout_marginTop="6dp"
+        android:minHeight="32dp"
+        android:text="Already have an account? Sign in"
+        android:textAppearance="@style/TextAppearance.DigitalBank.Body"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/regProgress"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="First Name"
-        android:id="@+id/FnameInput"
-        android:layout_marginTop="30dp"
-        android:contentDescription="Enter First Name" />
+        android:layout_marginTop="12dp"
+        android:max="100"
+        android:progress="50"
+        app:indicatorColor="?attr/colorPrimary"
+        app:trackColor="?attr/colorSurfaceVariant"
+        app:trackCornerRadius="4dp"
+        app:trackThickness="6dp" />
 
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
+    <LinearLayout android:id="@+id/stepOneContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_person" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:text="Personal details" android:textAppearance="@style/TextAppearance.DigitalBank.Title" android:textColor="?attr/colorOnSurface" android:accessibilityHeading="true"/>
+            </LinearLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:text="Title"/>
+            <Spinner android:id="@+id/titleSpinner" style="@style/Widget.DigitalBank.EditText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:popupBackground="?attr/colorSurface" android:prompt="@string/select_title"
+                android:contentDescription="Select Title"/>
+            <TextView android:id="@+id/titleError" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="?attr/colorError" android:textSize="12sp" android:visibility="gone"/>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/FnameInput" android:text="First Name"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/FnameInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="James"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/FnameInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    android:autofillHints="givenName"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/LnameInput" android:text="Last Name"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/LnameInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="Smith"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/LnameInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    android:autofillHints="familyName"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:text="Gender"/>
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/genderToggleGroup" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:singleSelection="true" app:selectionRequired="false">
+                <Button android:id="@+id/maleButton" style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:minWidth="88dp" android:text="♂  M" android:contentDescription="Select Male Gender"/>
+                <Button android:id="@+id/femaleButton" style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:minWidth="88dp" android:text="♀  F" android:contentDescription="Select Female Gender"/>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+            <TextView android:id="@+id/genderError" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textColor="?attr/colorError" android:textSize="12sp" android:visibility="gone"/>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/dobInput" android:text="Date of Birth"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/dobInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="MM/DD/YYYY"
+                app:endIconMode="custom" app:endIconDrawable="@drawable/ic_reg_calendar" app:endIconContentDescription="Pick a date">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/dobInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:digits="0123456789/"
+                    android:maxLength="10"
+                    android:imeOptions="actionNext"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/TextAppearance.DigitalBank.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="?attr/colorOnSurfaceVariant" android:text="ex. MM/DD/YYYY"/>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/ssnInput" android:text="Social Security Number"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/ssnInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="123-45-6789"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/ssnInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:digits="0123456789-"
+                    android:maxLength="11"
+                    android:imeOptions="actionNext"
+                    android:contentDescription="Social Security Number"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/TextAppearance.DigitalBank.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="?attr/colorOnSurfaceVariant" android:text="Encrypted in transit and only shown masked to bank staff. ex. 123-45-6789"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_reg_key" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:text="Sign-in details" android:textAppearance="@style/TextAppearance.DigitalBank.Title" android:textColor="?attr/colorOnSurface" android:accessibilityHeading="true"/>
+            </LinearLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/emailInput" android:text="Email Address"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/emailInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="user@gmail.com"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/emailInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    android:autofillHints="emailAddress"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/TextAppearance.DigitalBank.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="?attr/colorOnSurfaceVariant" android:text="This will be your user name."/>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/passwordInput" android:text="Password"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/passwordInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText=""
+                app:endIconMode="password_toggle">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/passwordInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    android:autofillHints="newPassword"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/strengthBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:max="100" android:progress="0"
+                app:trackThickness="6dp" app:trackCornerRadius="3dp" app:trackColor="?attr/colorSurfaceVariant" app:indicatorColor="?attr/colorError"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:id="@+id/ruleLength" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingTop="4dp" android:text="○ 8+ characters" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp"/>
+                    <TextView android:id="@+id/ruleUpper" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingTop="4dp" android:text="○ Uppercase" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:id="@+id/ruleLower" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingTop="4dp" android:text="○ Lowercase" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp"/>
+                    <TextView android:id="@+id/ruleNumber" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingTop="4dp" android:text="○ Number" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/confirmPasswordInput" android:text="Confirm Password"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/confirmPasswordInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText=""
+                app:endIconMode="password_toggle">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/confirmPasswordInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    
+                    
+                    
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:drawableStart="@drawable/ic_lock_outline"
+                android:drawablePadding="8dp" android:drawableTint="?attr/colorOnSurfaceVariant" android:paddingEnd="12dp"
+                android:text="Your details are protected with 256-bit TLS encryption" android:textAppearance="@style/TextAppearance.DigitalBank.Caption" android:textColor="?attr/colorOnSurfaceVariant"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/nextBtn" style="@style/Widget.DigitalBank.Button.Primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Next"
+                app:icon="@drawable/ic_reg_arrow_forward" app:iconGravity="textEnd" android:contentDescription="Next Button"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/stepTwoContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_reg_home" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:text="Home address" android:textAppearance="@style/TextAppearance.DigitalBank.Title" android:textColor="?attr/colorOnSurface" android:accessibilityHeading="true"/>
+            </LinearLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/addressInput" android:text="Address"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addressInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="123 Digital Lane"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/addressInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPostalAddress|textCapWords"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    android:autofillHints="streetAddress"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/localityInput" android:text="Locality"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/localityInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="Internet City"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/localityInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="2">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="6dp">
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/regionInput" android:text="Region"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/regionInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="CA"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/regionInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapCharacters"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="6dp">
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/zipCodeInput" android:text="Postal Code"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/zipCodeInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="94302"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/zipCodeInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPostalAddress|textCapCharacters"
+                    
+                    
+                    android:imeOptions="actionNext"
+                    android:autofillHints="postalCode"/>
+            </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/countryInput" android:text="Country"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/countryInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="US"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/countryInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapCharacters"
+                    
+                    
+                    
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:importantForAccessibility="no" android:src="@drawable/ic_reg_phone" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp"
+                    android:text="Phone numbers" android:textAppearance="@style/TextAppearance.DigitalBank.Title" android:textColor="?attr/colorOnSurface" android:accessibilityHeading="true"/>
+            </LinearLayout>
+            <TextView style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:labelFor="@+id/homephoneInput" android:text="Home Phone"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/homephoneInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="(547) 392-5436"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/homephoneInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    
+                    android:maxLength="17"
+                    android:imeOptions="actionNext"
+                    android:autofillHints="phoneNational"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/mobilephoneInputLabel" style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:text="Mobile Phone (optional)"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/mobilephoneInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="(547) 392-5436"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/mobilephoneInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    
+                    android:maxLength="17"
+                    android:imeOptions="actionNext"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/workphoneInputLabel" style="@style/Widget.DigitalBank.FieldLabel" android:layout_marginTop="14dp" android:text="Work Phone (optional)"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/workphoneInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:placeholderText="(547) 392-5436"
+                >
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/workphoneInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    
+                    android:maxLength="17"
+                    
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView style="@style/TextAppearance.DigitalBank.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="?attr/colorOnSurfaceVariant" android:text="ex. (547) 392-5436"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+            <LinearLayout android:id="@+id/termsContainer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground" android:orientation="horizontal" android:padding="16dp">
+                <CheckBox android:id="@+id/agreeCheckBox" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:contentDescription="Accept Terms and Conditions"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="4dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Agree the terms and policy"
+                        android:textColor="?attr/colorOnSurface" android:textStyle="bold" android:textSize="16sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                        android:text="I confirm the details above are correct and agree to the Digital Bank account terms and privacy policy."
+                        android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/startOverBtn" style="@style/Widget.DigitalBank.Button.Text"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Start over"
+                app:icon="@drawable/ic_reg_arrow_back" android:contentDescription="Start over"/>
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/regBtn" style="@style/Widget.DigitalBank.Button.Primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Register"
+                app:icon="@drawable/ic_reg_check" app:iconGravity="textEnd" android:contentDescription="Register Button"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/demoDisclaimer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Last Name"
-        android:id="@+id/LnameInput"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="26dp"
-        android:contentDescription="Enter Last Name" />
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="@string/demo_disclaimer"
+        android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+        android:textColor="?attr/colorOnSurfaceVariant"/>
 
-    <RadioGroup
-        android:id="@+id/genderRadioGroup"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-
-        <RadioButton
-            android:id="@+id/maleRadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Male"
-            android:contentDescription="Select Male Gender" />
-
-        <RadioButton
-            android:id="@+id/femaleRadioButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Female"
-            android:contentDescription="Select Female Gender" />
-    </RadioGroup>
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/dobInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Date of Birth"
-        android:inputType="date"
-        android:layout_marginTop="16dp"
-        android:contentDescription="Date of Birth" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/ssnInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Social Security Number  xxxxxxxxx"
-        android:inputType="number"
-        android:layout_marginTop="16dp"
-        android:digits="0123456789"
-        android:maxLength="9"
-        android:contentDescription="Social Security Number" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Email"
-        android:inputType="textEmailAddress"
-        android:id="@+id/emailInput"
-        android:layout_marginTop="16dp"
-        android:contentDescription="Email Address" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Password"
-        android:inputType="textPassword"
-        android:id="@+id/passwordInput"
-        android:layout_marginTop="16dp"
-        android:contentDescription="Enter Password" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/addressInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="Address"
-        android:contentDescription="Enter Address" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/regionInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="Region"
-        android:contentDescription="Enter Region" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/localityInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="Locality"/>
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/zipCodeInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="Postal Code"
-        android:contentDescription="Enter PostCode" />
-
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:id="@+id/countryInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="Country"
-        android:contentDescription="Enter Country" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Home Phone i.e ### ### ####"
-        android:inputType="number"
-        android:id="@+id/homephoneInput"
-        android:layout_marginTop="16dp"
-        android:digits="0123456789"
-        android:maxLength="10"
-        android:contentDescription="Enter Home Phone" />
-
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Mobile Phone i.e ### ### ####"
-        android:inputType="number"
-        android:id="@+id/mobilephoneInput"
-        android:layout_marginTop="16dp"
-        android:digits="0123456789"
-        android:maxLength="10"
-        android:contentDescription="Enter Mobile Phone" />
-
-    <EditText
-        style="@style/Widget.DigitalBank.EditText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Work Phone i.e ### ### #### "
-        android:inputType="number"
-        android:id="@+id/workphoneInput"
-        android:layout_marginTop="16dp"
-        android:digits="0123456789"
-        android:maxLength="10"
-        android:contentDescription="Enter Work Phone" />
-
-    <CheckBox
-        android:id="@+id/agreeCheckBox"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Agree to Terms and Conditions"
-        android:layout_marginTop="16dp"
-        android:contentDescription="Accept Terms and Conditions"/>
-
-
-    <Button
-        android:id="@+id/regBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Register"
-        style="@style/Widget.DigitalBank.Button.Primary"
-        android:layout_marginTop="16dp"
-        android:enabled="true"
-        android:contentDescription="Register Button" />
-
-
-    <Button
-        android:id="@+id/cancelBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Cancel"
-        style="@style/Widget.DigitalBank.Button.Secondary"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="200dp"
-        android:contentDescription="Cancel Button" />
-
+    <Space android:layout_width="match_parent" android:layout_height="40dp" />
 </LinearLayout>
 
 </ScrollView>

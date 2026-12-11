@@ -918,37 +918,6 @@ public class AtmSearchFragment extends Fragment implements View.OnClickListener 
         super.onDetach();
         this.context = null; // Release the context when the fragment is detached
     }
-    private void showPopupMenu(View anchorView, ImageView toolbarImage) {
-        if (popupWindow == null) {
-            View popupView = getLayoutInflater().inflate(R.layout.popup_user_info, null);
-
-   //         logoutLinkTextView = popupView.findViewById(R.id.link_logout);
-   //         logoutLinkTextView.setOnClickListener(new View.OnClickListener() {
-   //             @Override
-   //             public void onClick(View v) {
-   //                 MainActivity mainActivity = (MainActivity) requireActivity();
-   //                 if (popupWindow != null && popupWindow.isShowing()) {
-  //                      popupWindow.dismiss();
-  //                  }
-  //                  mainActivity.logout();
-   //             }
-   //         });
-
-    //        int[] location = new int[2];
-    //        toolbarImage.getLocationOnScreen(location);
-    //        int x = location[0] - popupView.getWidth() - yourDesiredOffset;
-    //        Log.d("PopupPosition", "X coordinate: " + x);
-    //        int x = location[0] - popupView.getWidth() - 50;
-    //        int y = location[1];
-
-            popupWindow = new PopupWindow(popupView, WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, true);
-
-            popupWindow.showAsDropDown(anchorView, -popupView.getWidth() - 60, 0);
-
-        }
-
-        popupWindow.showAsDropDown(anchorView);
-    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {

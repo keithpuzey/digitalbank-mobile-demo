@@ -243,27 +243,6 @@ public class ProfileFragment extends Fragment {
                 });
     }
 
-    private void showPopupMenu(View anchorView) {
-        if (popupWindow == null) {
-            View popupView = getLayoutInflater().inflate(R.layout.popup_user_info, null);
-
-            logoutLinkTextView = popupView.findViewById(R.id.link_logout);
-            logoutLinkTextView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    MainActivity mainActivity = (MainActivity) requireActivity();
-                    if (popupWindow != null && popupWindow.isShowing()) {
-                        popupWindow.dismiss();
-                    }
-                    mainActivity.logout();
-                }
-            });
-
-            popupWindow = new PopupWindow(popupView, WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, true);
-        }
-
-        popupWindow.showAsDropDown(anchorView);
-    }
     private void getUserProfile() {
         RetrofitClient.getServiceApi(requireContext()).getMyProfile()
                 .enqueue(new Callback<UserProfileResponse>() {
@@ -473,12 +452,19 @@ public class ProfileFragment extends Fragment {
                             displayAccountTransactions(accountTransactions);
                         } else {
                             Log.e("API", "Failed to retrieve account transactions. Code: " + response.code());
+                            if (!ApiErrors.isSessionError(response.code())) {
+                                // 401 is handled globally (session cleared, back to login).
+                                appPreference.showToast(ApiErrors.message(response, "Unable to load transactions. Please try again."));
+                            }
                         }
                     }
 
                     @Override
                     public void onFailure(Call<List<TransactionResponse>> call, Throwable t) {
                         Log.e("API", "API call failed: " + t.getMessage());
+                        if (isAdded()) {
+                            appPreference.showToast(ApiErrors.message(t, "Unable to load transactions. Please try again."));
+                        }
                     }
                 });
     }
@@ -602,16 +588,8 @@ public class ProfileFragment extends Fragment {
         textView.setHeight(getResources().getDimensionPixelSize(R.dimen.row_height));
     }
 
-    public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-        progressBar.setVisibility(View.GONE); // Hide progressBar after receiving response
-        // Rest of your code...
-    }
 
 
-    public void onFailure(Call<JsonObject> call, Throwable t) {
-        progressBar.setVisibility(View.GONE); // Hide progressBar in case of API call failure
-        // Handle failure...
-    }
 
 
     public void onAttach(@NonNull Context context) {

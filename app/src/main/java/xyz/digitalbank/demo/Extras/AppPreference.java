@@ -2,6 +2,8 @@ package xyz.digitalbank.demo.Extras;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
 import xyz.digitalbank.demo.R;
@@ -19,7 +21,8 @@ public class AppPreference {
     private final SessionStore sessionStore;
 
     public AppPreference(Context context){
-        this.context = context;
+        // Application context: avoids leaking an Activity through the static MainActivity.appPreference.
+        this.context = context.getApplicationContext();
         sharedPreferences = context.getSharedPreferences(String.valueOf(R.string.s_pref_file), Context.MODE_PRIVATE);
         editor = sharedPreferences.edit();
         sessionStore = SessionStore.get(context);
@@ -92,7 +95,12 @@ public class AppPreference {
 
     // For TOAST Message for response
     public void showToast(String message){
-        Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+        if (message == null) {
+            return;
+        }
+        // Toasts must be shown from a Looper thread; hop to main if called from a worker.
+        new Handler(Looper.getMainLooper()).post(
+                () -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
     }
 
 }

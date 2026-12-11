@@ -55,5 +55,15 @@
             android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
             android:textIsSelectable="true"
             tools:text="Bank API: https://dev.dbankdemo.com/bank/" />
+
+        <TextView
+        android:id="@+id/demoDisclaimer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="@string/demo_disclaimer"
+        android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
+        android:textColor="?attr/colorOnSurfaceVariant"/>
     </LinearLayout>
 </ScrollView>

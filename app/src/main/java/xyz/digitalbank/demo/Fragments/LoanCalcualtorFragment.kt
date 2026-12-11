@@ -12,7 +12,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import xyz.digitalbank.demo.R
@@ -181,7 +180,7 @@ class LoanCalculatorFragment : Fragment() {
 
         // Lock button
         lockBtn.setOnClickListener {
-            Toast.makeText(requireContext(), "Loan locked for 7 days", Toast.LENGTH_SHORT).show()
+            com.google.android.material.snackbar.Snackbar.make(view, "Loan locked for 7 days", com.google.android.material.snackbar.Snackbar.LENGTH_SHORT).show()
         }
 
         // Initial state

@@ -80,26 +80,4 @@ public class DashboardFragment extends Fragment {
         return view;
     }
 
-    private void showPopupMenu(View anchorView) {
-        if (popupWindow == null) {
-            View popupView = getLayoutInflater().inflate(R.layout.popup_user_info, null);
-
-            logoutLinkTextView = popupView.findViewById(R.id.link_logout);
-            logoutLinkTextView.setOnClickListener(v -> {
-                MainActivity mainActivity = (MainActivity) requireActivity();
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    popupWindow.dismiss();
-                }
-                mainActivity.logout();
-            });
-
-            popupWindow = new PopupWindow(
-                    popupView,
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    true
-            );
-        }
-        popupWindow.showAsDropDown(anchorView);
-    }
 }
