@@ -54,7 +54,7 @@
             android:gravity="center"
             android:textAppearance="@style/TextAppearance.DigitalBank.Caption"
             android:textIsSelectable="true"
-            tools:text="Bank API: https://dev.dbankdemo.com/bank/" />
+            tools:text="Bank API: https://app.dbankdemo.com/bank/" />
 
         <TextView
         android:id="@+id/demoDisclaimer"

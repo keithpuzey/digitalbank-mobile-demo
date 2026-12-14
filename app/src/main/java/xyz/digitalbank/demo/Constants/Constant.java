@@ -6,7 +6,7 @@ public class Constant {
 
         // public static String BASE_URL = "http://dbankdemo.com/bank/";
 
-       public static final String DEFAULT_BASE_URL = "https://dev.dbankdemo.com/bank/";
+       public static final String DEFAULT_BASE_URL = "https://app.dbankdemo.com/bank/";
 
        public static final String DEFAULT_MOCK_URL = "https://dbmobile322871.mock.blazemeter.com/";
         public static String BASE_URL_MOCK = "false";
