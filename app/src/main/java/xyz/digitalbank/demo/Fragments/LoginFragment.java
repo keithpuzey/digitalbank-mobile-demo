@@ -39,7 +39,11 @@ import xyz.digitalbank.demo.Model.UserResponse;
 import xyz.digitalbank.demo.R;
 import xyz.digitalbank.demo.Services.ApiErrors;
 import xyz.digitalbank.demo.Services.AuthTokens;
+import xyz.digitalbank.demo.Services.MobileSignIn;
 import xyz.digitalbank.demo.Services.MyInterface;
+import xyz.digitalbank.demo.Activity.WebSignInActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import xyz.digitalbank.demo.Services.RetrofitClient;
 import xyz.digitalbank.demo.Services.ServiceApi;
 
@@ -64,6 +68,63 @@ public class LoginFragment extends Fragment {
     }
 
     private TextView versionTextView;
+    private MobileSignIn.Options signInOptions;
+    private Button oauthBtn, ssoBtn, webSignInBtn;
+    private TextView signInOrText;
+    /** Shared result handler: store the bank token like a normal login, then load the user. */
+    private final MobileSignIn.Result signInResult = new MobileSignIn.Result() {
+        @Override public void onToken(@NonNull AuthResponse auth) {
+            if (!isAdded()) return;
+            SessionStore session = SessionStore.get(requireContext());
+            if (AuthTokens.store(session, auth)) {
+                loadCurrentUser(null);
+            } else {
+                setSignInBusy(false);
+                showToast("The server did not return a sign-in token.");
+            }
+        }
+        @Override public void onError(@NonNull String message) {
+            if (!isAdded()) return;
+            setSignInBusy(false);
+            showToast(message);
+        }
+    };
+
+    private final ActivityResultLauncher<Intent> webSignIn = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                String code = result.getData() == null ? null : result.getData().getStringExtra(WebSignInActivity.EXTRA_CODE);
+                if (result.getResultCode() == android.app.Activity.RESULT_OK && code != null && isAdded()) {
+                    setSignInBusy(true);
+                    MobileSignIn.completeWeb(requireContext(), code, signInResult);
+                }
+            });
+
+    private void setSignInBusy(boolean busy) {
+        if (loginBtn != null) loginBtn.setEnabled(!busy);
+        if (oauthBtn != null) oauthBtn.setEnabled(!busy);
+        if (ssoBtn != null) ssoBtn.setEnabled(!busy);
+        if (webSignInBtn != null) webSignInBtn.setEnabled(!busy);
+    }
+
+    private void startBrowserSignIn(String method) {
+        if (signInOptions == null) { showToast("Sign-in options are not available from this server."); return; }
+        try {
+            MobileSignIn.start(requireContext(), method, signInOptions);
+        } catch (Exception e) {
+            showToast("Could not start the sign-in.");
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The system browser returned with digitalbank://oauth/callback
+        android.net.Uri callback = MobileSignIn.takeCallback();
+        if (callback != null) {
+            setSignInBusy(true);
+            MobileSignIn.complete(requireContext(), callback, signInResult);
+        }
+    }
 
     @Override
     public void onAttach(Context context) {
@@ -133,6 +194,34 @@ public class LoginFragment extends Fragment {
             }
         });
         biometricBtn = view.findViewById(R.id.biometricBtn);
+
+        // Extra sign-in methods offered by the server
+        oauthBtn = view.findViewById(R.id.oauthBtn);
+        ssoBtn = view.findViewById(R.id.ssoBtn);
+        webSignInBtn = view.findViewById(R.id.webSignInBtn);
+        signInOrText = view.findViewById(R.id.signInOrText);
+        oauthBtn.setOnClickListener(v -> startBrowserSignIn(MobileSignIn.METHOD_OAUTH2));
+        ssoBtn.setOnClickListener(v -> startBrowserSignIn(MobileSignIn.METHOD_SSO));
+        webSignInBtn.setOnClickListener(v -> {
+            if (signInOptions == null || signInOptions.web == null || signInOptions.web.url == null) {
+                showToast("More sign-in options are not available from this server.");
+                return;
+            }
+            webSignIn.launch(new Intent(requireContext(), WebSignInActivity.class)
+                    .putExtra(WebSignInActivity.EXTRA_URL, signInOptions.web.url));
+        });
+        MobileSignIn.loadOptions(requireContext(), options -> {
+            if (!isAdded()) return;
+            signInOptions = options;
+            boolean any = options != null;
+            // An older server has no options: hide the extra methods instead of showing buttons that cannot work.
+            oauthBtn.setVisibility(any && options.oauth2 != null && options.oauth2.enabled ? View.VISIBLE : View.GONE);
+            ssoBtn.setVisibility(any && options.sso != null && options.sso.enabled ? View.VISIBLE : View.GONE);
+            webSignInBtn.setVisibility(any && options.web != null && options.web.enabled ? View.VISIBLE : View.GONE);
+            if (any && options.sso != null && options.sso.label != null) ssoBtn.setText(options.sso.label);
+            signInOrText.setVisibility(oauthBtn.getVisibility() == View.VISIBLE || ssoBtn.getVisibility() == View.VISIBLE
+                    || webSignInBtn.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+        });
 
         // Prepopulate the username and password fields
         emailInput.setText("jsmith@demo.io");
@@ -339,20 +428,21 @@ public class LoginFragment extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
-                loginBtn.setEnabled(true);
+                setSignInBusy(false);
                 UserResponse user = response.body();
                 if (response.isSuccessful() && user != null) {
                     String username = user.getUsername() != null ? user.getUsername() : Email;
+                    if (username == null) username = "";
                     SessionStore.get(requireContext()).saveUser(user.getId(), username);
 
                     MainActivity mainActivity = (MainActivity) requireActivity();
-                    mainActivity.setEmail(Email);
+                    mainActivity.setEmail(username);
                     mainActivity.setLoggedinuserId(user.getId());
 
                     MainActivity.appPreference.setLoginStatus(true);
                     Log.d("Login", " Login API Being Called");
 
-                    myInterface.login(SessionStore.get(requireContext()).getToken(), Email);
+                    myInterface.login(SessionStore.get(requireContext()).getToken(), username);
                 } else if (!ApiErrors.isSessionError(response.code())) {
                     // 401 is handled globally (session cleared, back to login).
                     SessionStore.get(requireContext()).clear();

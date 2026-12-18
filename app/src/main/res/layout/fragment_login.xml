@@ -139,6 +139,41 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="15sp"
                     android:textStyle="bold"/>
+
+                <!-- Other sign-in methods (shown by LoginFragment when the server offers them) -->
+                <TextView
+                    android:id="@+id/signInOrText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="or"
+                    android:textAppearance="@style/TextAppearance.DigitalBank.Caption"/>
+
+                <Button
+                    android:id="@+id/oauthBtn"
+                    style="@style/Widget.DigitalBank.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Sign in with OAuth 2"/>
+
+                <Button
+                    android:id="@+id/ssoBtn"
+                    style="@style/Widget.DigitalBank.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"
+                    android:text="Sign in with SSO"/>
+
+                <Button
+                    android:id="@+id/webSignInBtn"
+                    style="@style/Widget.DigitalBank.Button.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="More sign-in options"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -84,6 +84,22 @@ public class MainActivity extends AppCompatActivity implements MyInterface, Shel
         if (savedInstanceState == null) {
             Nav.open(this, new LoginFragment(), false);
         }
+        captureSignInCallback(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        captureSignInCallback(intent);
+    }
+
+    /** OAuth 2 / SSO: the system browser returns here with digitalbank://oauth/callback?code=...; LoginFragment finishes the sign-in. */
+    private void captureSignInCallback(Intent intent) {
+        if (intent != null && intent.getData() != null && "digitalbank".equals(intent.getData().getScheme())) {
+            xyz.digitalbank.demo.Services.MobileSignIn.setCallback(intent.getData());
+            intent.setData(null);
+        }
     }
 
     @Override

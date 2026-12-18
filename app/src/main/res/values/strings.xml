@@ -25,4 +25,6 @@
 
     <string name="select_title">Select Title</string>
     <string name="app_version">3.1.1</string>
+
+    <string name="demo_disclaimer">Demo only. This is not a real bank. Do not enter real personal or financial information.</string>
 </resources>
